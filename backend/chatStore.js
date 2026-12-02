@@ -99,8 +99,8 @@ function createChatStore(db) {
   const qRecentMsgs = db.prepare("SELECT VaiTro AS role, NoiDung AS content FROM TinNhanChat WHERE MaCTC = ? ORDER BY MaTN DESC LIMIT ?");
   const qOrderLines = db.prepare("SELECT TenMon AS name, SoLuong AS qty FROM ChiTietDonHang WHERE MaDon = ? ORDER BY MaCT");
 
-  function listConversations(maKH, limit = 20) {
-    return qList.all(maKH, limit).map((c) => ({
+  async function listConversations(maKH, limit = 20) {
+    return (await qList.all(maKH, limit)).map((c) => ({
       id: c.id,
       title: c.title || "Cuộc trò chuyện mới",
       createdAt: c.createdAt,
@@ -110,99 +110,99 @@ function createChatStore(db) {
     }));
   }
 
-  function getConversation(maKH, maCTC) {
-    const c = qConv.get(maCTC, maKH);
+  async function getConversation(maKH, maCTC) {
+    const c = (await qConv.get(maCTC, maKH));
     if (!c) return null;
     return {
       id: c.id,
       title: c.title || "Cuộc trò chuyện mới",
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
-      messages: qMsgs.all(c.id),
+      messages: (await qMsgs.all(c.id)),
     };
   }
 
-  function getLatestConversation(maKH) {
-    const c = qLatestConv.get(maKH);
+  async function getLatestConversation(maKH) {
+    const c = (await qLatestConv.get(maKH));
     if (!c) return null;
     return {
       id: c.id,
       title: c.title || "Cuộc trò chuyện mới",
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
-      messages: qMsgs.all(c.id),
+      messages: (await qMsgs.all(c.id)),
     };
   }
 
-  const createConvTx = db.transaction((maKH, title, initialMessages) => {
+  const createConvTx = db.transaction(async (maKH, title, initialMessages) => {
     const ts = nowIso();
     const cleanMsgs = sanitizeHistory(initialMessages, 30);
     const finalTitle = title ? makeTitle(title) : makeTitle((cleanMsgs.find((m) => m.role === "user") || {}).content);
     const maCTC = Number(
-      db.prepare("INSERT INTO CuocTroChuyen (MaKH, TieuDe, NgayTao, NgayCapNhat) VALUES (?, ?, ?, ?)")
-        .run(maKH, finalTitle, ts, ts).lastInsertRowid
+      (await db.prepare("INSERT INTO CuocTroChuyen (MaKH, TieuDe, NgayTao, NgayCapNhat) VALUES (?, ?, ?, ?)")
+        .run(maKH, finalTitle, ts, ts)).lastInsertRowid
     );
     const ins = db.prepare("INSERT INTO TinNhanChat (MaCTC, VaiTro, NoiDung, NgayTao) VALUES (?, ?, ?, ?)");
     for (const m of cleanMsgs) {
-      ins.run(maCTC, m.role, m.content, ts);
+      (await ins.run(maCTC, m.role, m.content, ts));
     }
     return maCTC;
   });
 
-  function createConversation(maKH, title = "", initialMessages = []) {
-    const id = createConvTx(maKH, title, initialMessages);
-    return getConversation(maKH, id);
+  async function createConversation(maKH, title = "", initialMessages = []) {
+    const id = (await createConvTx(maKH, title, initialMessages));
+    return (await getConversation(maKH, id));
   }
 
-  function getOrCreateActiveConversation(maKH, requestedId, firstUserText) {
+  async function getOrCreateActiveConversation(maKH, requestedId, firstUserText) {
     const idNum = Number(requestedId);
     if (Number.isInteger(idNum) && idNum > 0) {
-      const found = qConv.get(idNum, maKH);
+      const found = (await qConv.get(idNum, maKH));
       if (found) return found.id;
     }
-    const latest = qLatestConv.get(maKH);
+    const latest = (await qLatestConv.get(maKH));
     if (latest) return latest.id;
     const ts = nowIso();
     return Number(
-      db.prepare("INSERT INTO CuocTroChuyen (MaKH, TieuDe, NgayTao, NgayCapNhat) VALUES (?, ?, ?, ?)")
-        .run(maKH, makeTitle(firstUserText), ts, ts).lastInsertRowid
+      (await db.prepare("INSERT INTO CuocTroChuyen (MaKH, TieuDe, NgayTao, NgayCapNhat) VALUES (?, ?, ?, ?)")
+        .run(maKH, makeTitle(firstUserText), ts, ts)).lastInsertRowid
     );
   }
 
-  function getRecentMessages(maCTC, limit = MAX_HISTORY) {
-    return qRecentMsgs.all(maCTC, limit).reverse().map((m) => ({
+  async function getRecentMessages(maCTC, limit = MAX_HISTORY) {
+    return (await qRecentMsgs.all(maCTC, limit)).reverse().map((m) => ({
       role: m.role,
       content: String(m.content || "").slice(0, MAX_MSG_LEN),
     }));
   }
 
-  const appendTurnTx = db.transaction((maCTC, userText, assistantText) => {
+  const appendTurnTx = db.transaction(async (maCTC, userText, assistantText) => {
     const ts = nowIso();
     const ins = db.prepare("INSERT INTO TinNhanChat (MaCTC, VaiTro, NoiDung, NgayTao) VALUES (?, ?, ?, ?)");
-    ins.run(maCTC, "user", String(userText).slice(0, 1000), ts);
-    ins.run(maCTC, "assistant", String(assistantText).slice(0, 4000), ts);
-    const row = db.prepare("SELECT TieuDe FROM CuocTroChuyen WHERE MaCTC = ?").get(maCTC);
+    (await ins.run(maCTC, "user", String(userText).slice(0, 1000), ts));
+    (await ins.run(maCTC, "assistant", String(assistantText).slice(0, 4000), ts));
+    const row = (await db.prepare("SELECT TieuDe FROM CuocTroChuyen WHERE MaCTC = ?").get(maCTC));
     const shouldRetitle = !row || !row.TieuDe || row.TieuDe === "Cuộc trò chuyện mới";
     if (shouldRetitle) {
-      db.prepare("UPDATE CuocTroChuyen SET TieuDe = ?, NgayCapNhat = ? WHERE MaCTC = ?").run(makeTitle(userText), ts, maCTC);
+      (await db.prepare("UPDATE CuocTroChuyen SET TieuDe = ?, NgayCapNhat = ? WHERE MaCTC = ?").run(makeTitle(userText), ts, maCTC));
     } else {
-      db.prepare("UPDATE CuocTroChuyen SET NgayCapNhat = ? WHERE MaCTC = ?").run(ts, maCTC);
+      (await db.prepare("UPDATE CuocTroChuyen SET NgayCapNhat = ? WHERE MaCTC = ?").run(ts, maCTC));
     }
   });
 
-  function deleteConversation(maKH, maCTC) {
-    const r = db.prepare("DELETE FROM CuocTroChuyen WHERE MaCTC = ? AND MaKH = ?").run(maCTC, maKH);
+  async function deleteConversation(maKH, maCTC) {
+    const r = (await db.prepare("DELETE FROM CuocTroChuyen WHERE MaCTC = ? AND MaKH = ?").run(maCTC, maKH));
     return r.changes > 0;
   }
 
-  function getCustomerContext(maKH) {
-    const kh = db.prepare("SELECT MaKH, HoTen, SoDienThoai, DiaChi FROM KhachHang WHERE MaKH = ?").get(maKH);
+  async function getCustomerContext(maKH) {
+    const kh = (await db.prepare("SELECT MaKH, HoTen, SoDienThoai, DiaChi FROM KhachHang WHERE MaKH = ?").get(maKH));
     if (!kh) return null;
-    const orders = db.prepare(
+    const orders = (await db.prepare(
       "SELECT MaDon AS id, TongTien AS total, TrangThai AS status, NgayTao AS createdAt FROM DonHang WHERE MaKH = ? AND DatKhiDangNhap = 1 ORDER BY MaDon DESC LIMIT 5"
-    ).all(maKH);
+    ).all(maKH));
     for (const o of orders) {
-      o.items = qOrderLines.all(o.id);
+      o.items = (await qOrderLines.all(o.id));
     }
     return {
       customer: { id: kh.MaKH, name: kh.HoTen, phone: kh.SoDienThoai, address: kh.DiaChi },

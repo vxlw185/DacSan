@@ -45,10 +45,11 @@ function loadProductsFromIndex() {
   return rows;
 }
 
-function loadProducts() {
+async function loadProducts() {
   try {
-    const { db } = require("./db");
-    const rows = db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon").all();
+    const { db, ready } = require("./db");
+    await ready;
+    const rows = (await db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon").all());
     if (rows.length) return rows;
   } catch { /* fallback sang index.json nếu không mở được DB */ }
   return loadProductsFromIndex();
@@ -58,7 +59,7 @@ async function run() {
   const live = process.argv.includes("--live");
   const datasetPath = path.join(__dirname, "dataset", "qa_eval.json");
   const cases = JSON.parse(fs.readFileSync(datasetPath, "utf8"));
-  const productRows = loadProducts();
+  const productRows = (await loadProducts());
 
   console.log(`\n=== ĐÁNH GIÁ HỆ THỐNG CHATBOT (${cases.length} mẫu | ${productRows.length} món | mode: ${live ? "LIVE LLM" : "OFFLINE RAG+FAST"}) ===\n`);
 
@@ -176,6 +177,6 @@ async function run() {
 }
 
 run().catch((e) => {
-  console.error("Eval lỗi:", e);
-  process.exit(1);
-});
+  console.error("Eval lỗi:", e.code || e.message);
+  process.exitCode = 1;
+}).finally(() => require("./db").db.close());

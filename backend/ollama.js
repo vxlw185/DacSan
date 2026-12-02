@@ -2,7 +2,7 @@
 // + thu thập độ đo hiệu năng sinh văn bản (TTFT, Tokens/s, Prompt Eval)
 const PROVIDER = (process.env.LLM_PROVIDER || "ollama").toLowerCase();
 const HOST = process.env.OLLAMA_HOST || "http://localhost:11434";
-const CONFIGURED_MODEL = process.env.OLLAMA_MODEL || process.env.LLM_MODEL || "qwen2.5:7b";
+const CONFIGURED_MODEL = (PROVIDER === "openai_compatible" ? process.env.LLM_MODEL : process.env.OLLAMA_MODEL) || process.env.LLM_MODEL || "qwen2.5:7b";
 const EMBED_MODEL = process.env.OLLAMA_EMBED_MODEL || "bge-m3";
 
 const OPENAI_BASE = (process.env.LLM_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");

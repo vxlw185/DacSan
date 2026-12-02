@@ -23,7 +23,10 @@ module.exports = { backupDatabase };
 if (require.main === module) {
   require("dotenv").config();
   const destination = process.argv[2];
-  if (!destination) {
+  if (process.env.DB_PROVIDER === "postgres" || (process.env.DATABASE_URL && process.env.DB_PROVIDER !== "sqlite")) {
+    console.error("DB đang dùng PostgreSQL: sao lưu bằng pg_dump hoặc Supabase, không dùng bản SQLite local.");
+    process.exitCode = 1;
+  } else if (!destination) {
     console.error("Cách dùng: npm run backup -- <đường dẫn file sao lưu mới>");
     process.exitCode = 1;
   } else {

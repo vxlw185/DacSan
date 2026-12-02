@@ -45,9 +45,9 @@ function createMetricsStore(db) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
-  function record(entry) {
+  async function record(entry) {
     try {
-      ins.run(
+      (await ins.run(
         String(entry.route || "unknown"),
         entry.ragStage || null,
         Number(entry.ragMs || 0),
@@ -59,12 +59,12 @@ function createMetricsStore(db) {
         Number(entry.topRagScore || 0),
         entry.grounded === false ? 0 : 1,
         nowIso()
-      );
+      ));
     } catch { /* không làm gián đoạn phản hồi chat */ }
   }
 
-  function summary(limit = 500) {
-    const rows = db.prepare("SELECT * FROM ChatMetrics ORDER BY MaLog DESC LIMIT ?").all(limit);
+  async function summary(limit = 500) {
+    const rows = (await db.prepare("SELECT * FROM ChatMetrics ORDER BY MaLog DESC LIMIT ?").all(limit));
     const total = rows.length;
     const byRoute = { fast: 0, cache: 0, ai: 0, fallback: 0 };
     const allTotalMs = [];

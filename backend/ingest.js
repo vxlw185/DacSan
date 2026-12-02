@@ -2,7 +2,7 @@
 // Đọc sản phẩm từ shop.db + PDF/TXT/MD trong docs/ -> cắt đoạn có chồng lấn (sliding-window overlap) -> embedding -> index.json
 const fs = require("fs");
 const path = require("path");
-const { db } = require("./db");
+const { db, ready } = require("./db");
 const { embed } = require("./ollama");
 
 // Cắt đoạn theo câu/đoạn văn với cửa sổ chồng lấn (overlap) để không mất ngữ cảnh ở ranh giới đoạn
@@ -46,10 +46,11 @@ function chunkText(text, size = 650, overlap = 120) {
 }
 
 async function ingest() {
+  await ready;
   const items = []; // { source, title, type, text }
 
   // 1) Sản phẩm: mỗi món = 1 đoạn chuẩn hóa
-  for (const r of db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon").all()) {
+  for (const r of (await db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon").all())) {
     items.push({
       source: "Sản phẩm",
       title: r.TenMon,
@@ -95,4 +96,4 @@ async function ingest() {
 module.exports = { ingest, chunkText };
 
 // chạy trực tiếp: node ingest.js
-if (require.main === module) ingest().catch((e) => { console.error("Lỗi:", e.message); process.exit(1); });
+if (require.main === module) ingest().catch((e) => { console.error("Lỗi:", e.code || e.message); process.exitCode = 1; }).finally(() => db.close());

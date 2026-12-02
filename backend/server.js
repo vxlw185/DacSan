@@ -4,7 +4,8 @@ const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
-const { db } = require("./db");
+const { db, ready } = require("./db");
+const { createMediaStore } = require("./media");
 const { registerApi } = require("./api");
 const { chatWithStats, chatStream, warmup, LLM_INFO } = require("./ollama");
 const { fastAnswer } = require("./fast");
@@ -15,6 +16,7 @@ const { search } = rag;
 
 const PORT = Number(process.env.PORT || 3000);
 const IMAGES_DIR = path.resolve(process.env.IMAGES_DIR || path.join(__dirname, "images"));
+const mediaStore = createMediaStore({ imagesDir: IMAGES_DIR });
 const FRONTEND_DIR = [
   path.join(__dirname, "..", "frontend"),
   path.join(__dirname, "frontend"),
@@ -31,11 +33,20 @@ app.use("/images", express.static(path.join(__dirname, "images")));
 app.use(express.static(FRONTEND_DIR));
 
 const qVisibleDishes = db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon");
-const getVisibleDishes = () => qVisibleDishes.all();
+const getVisibleDishes = async () => (await qVisibleDishes.all());
+
+app.get("/api/health", async (req, res) => {
+  try {
+    await db.prepare("SELECT 1 AS ok").get();
+    res.json({ ok: true, database: db.provider, imageStorage: mediaStore.provider });
+  } catch {
+    res.status(503).json({ ok: false });
+  }
+});
 
 // Cửa hàng chỉ thấy món đang bật hiển thị
-app.get("/api/products", (req, res) => {
-  const rows = getVisibleDishes();
+app.get("/api/products", async (req, res) => {
+  const rows = (await getVisibleDishes());
   res.json(rows.map((r) => ({
     id: r.MaMon, name: r.TenMon, category: r.NhomMon,
     price: r.Gia, unit: r.DonVi, image: r.HinhAnh,
@@ -48,13 +59,14 @@ app.get("/api/products", (req, res) => {
 // Đăng nhập, đặt hàng (/api/orders), toàn bộ API quản lý nằm trong api.js
 registerApi(app, db, {
   imagesDir: IMAGES_DIR,
+  media: mediaStore,
   onReindex: async () => { const n = await require("./ingest").ingest(); rag.reload(); return n; },
 });
 
 const chatStore = createChatStore(db);
 const metricsStore = createMetricsStore(db);
-const getCustomerUser = (req) => {
-  const u = app.locals.identify ? app.locals.identify(req) : null;
+const getCustomerUser = async (req) => {
+  const u = app.locals.identify ? (await app.locals.identify(req)) : null;
   return u && u.type === "khachhang" ? u : null;
 };
 
@@ -122,71 +134,71 @@ const readChatInput = (req) => {
   };
 };
 
-function prepareChatContext(req, input) {
-  const customerUser = getCustomerUser(req);
+async function prepareChatContext(req, input) {
+  const customerUser = (await getCustomerUser(req));
   if (customerUser) {
-    const convId = chatStore.getOrCreateActiveConversation(customerUser.id, input.conversationId, input.message);
-    const history = chatStore.getRecentMessages(convId, 8);
-    const custCtx = chatStore.getCustomerContext(customerUser.id);
+    const convId = (await chatStore.getOrCreateActiveConversation(customerUser.id, input.conversationId, input.message));
+    const history = (await chatStore.getRecentMessages(convId, 8));
+    const custCtx = (await chatStore.getCustomerContext(customerUser.id));
     return { customerUser, convId, history, custCtx };
   }
   const history = chatStore.getGuestHistory(input.sessionId, input.clientHistory);
   return { customerUser: null, convId: null, history, custCtx: null };
 }
 
-function persistChatTurn(ctx, input, reply) {
+async function persistChatTurn(ctx, input, reply) {
   if (!reply || !String(reply).trim()) return;
   if (ctx.customerUser && ctx.convId) {
-    chatStore.appendTurn(ctx.convId, input.message, reply);
+    (await chatStore.appendTurn(ctx.convId, input.message, reply));
   } else if (input.sessionId) {
     chatStore.appendGuestTurn(input.sessionId, input.message, reply, ctx.history);
   }
 }
 
 /* ================= Quản lý lịch sử trò chuyện ================= */
-app.get("/api/chat/state", (req, res) => {
-  const u = getCustomerUser(req);
+app.get("/api/chat/state", async (req, res) => {
+  const u = (await getCustomerUser(req));
   if (!u) return res.json({ authenticated: false, conversations: [], activeConversation: null });
   const reqId = Number(req.query.conversationId);
   const activeConversation = Number.isInteger(reqId) && reqId > 0
-    ? (chatStore.getConversation(u.id, reqId) || chatStore.getLatestConversation(u.id))
-    : chatStore.getLatestConversation(u.id);
+    ? ((await chatStore.getConversation(u.id, reqId)) || (await chatStore.getLatestConversation(u.id)))
+    : (await chatStore.getLatestConversation(u.id));
   res.json({
     authenticated: true,
     customer: { id: u.id, name: u.name },
-    conversations: chatStore.listConversations(u.id),
+    conversations: (await chatStore.listConversations(u.id)),
     activeConversation,
   });
 });
 
-app.get("/api/chat/conversations", (req, res) => {
-  const u = getCustomerUser(req);
+app.get("/api/chat/conversations", async (req, res) => {
+  const u = (await getCustomerUser(req));
   if (!u) return res.status(401).json({ error: "Bạn cần đăng nhập" });
-  res.json(chatStore.listConversations(u.id));
+  res.json((await chatStore.listConversations(u.id)));
 });
 
-app.get("/api/chat/conversations/:id", (req, res) => {
-  const u = getCustomerUser(req);
+app.get("/api/chat/conversations/:id", async (req, res) => {
+  const u = (await getCustomerUser(req));
   if (!u) return res.status(401).json({ error: "Bạn cần đăng nhập" });
-  const conv = chatStore.getConversation(u.id, Number(req.params.id));
+  const conv = (await chatStore.getConversation(u.id, Number(req.params.id)));
   if (!conv) return res.status(404).json({ error: "Không tìm thấy cuộc trò chuyện" });
   res.json(conv);
 });
 
-app.post("/api/chat/conversations", (req, res) => {
-  const u = getCustomerUser(req);
+app.post("/api/chat/conversations", async (req, res) => {
+  const u = (await getCustomerUser(req));
   if (!u) return res.status(401).json({ error: "Bạn cần đăng nhập" });
   const b = req.body && typeof req.body === "object" ? req.body : {};
-  const conv = chatStore.createConversation(u.id, String(b.title || "").slice(0, 80), b.initialMessages);
-  res.json({ conversation: conv, conversations: chatStore.listConversations(u.id) });
+  const conv = (await chatStore.createConversation(u.id, String(b.title || "").slice(0, 80), b.initialMessages));
+  res.json({ conversation: conv, conversations: (await chatStore.listConversations(u.id)) });
 });
 
-app.delete("/api/chat/conversations/:id", (req, res) => {
-  const u = getCustomerUser(req);
+app.delete("/api/chat/conversations/:id", async (req, res) => {
+  const u = (await getCustomerUser(req));
   if (!u) return res.status(401).json({ error: "Bạn cần đăng nhập" });
-  const ok = chatStore.deleteConversation(u.id, Number(req.params.id));
+  const ok = (await chatStore.deleteConversation(u.id, Number(req.params.id)));
   if (!ok) return res.status(404).json({ error: "Không tìm thấy cuộc trò chuyện" });
-  res.json({ ok: true, conversations: chatStore.listConversations(u.id) });
+  res.json({ ok: true, conversations: (await chatStore.listConversations(u.id)) });
 });
 
 app.post("/api/chat/guest/reset", (req, res) => {
@@ -199,8 +211,8 @@ app.post("/api/chat/guest/reset", (req, res) => {
 app.get("/api/admin/chatbot/metrics", (req, res, next) => {
   if (app.locals.needStaff) return app.locals.needStaff(req, res, next);
   next();
-}, (req, res) => {
-  res.json({ engine: LLM_INFO, ...metricsStore.summary(500) });
+}, async (req, res) => {
+  res.json({ engine: LLM_INFO, ...(await metricsStore.summary(500)) });
 });
 
 /* ================= Chatbot trả lời nhanh & AI ================= */
@@ -210,8 +222,8 @@ app.post("/api/chat", async (req, res) => {
     const input = readChatInput(req);
     if (!input.message) return res.status(400).json({ reply: "Anh/chị hãy nhập câu hỏi nhé." });
 
-    const ctx = prepareChatContext(req, input);
-    const productRows = getVisibleDishes();
+    const ctx = (await prepareChatContext(req, input));
+    const productRows = (await getVisibleDishes());
     const quick = fastAnswer(input.message, productRows, {
       history: ctx.history,
       customer: ctx.custCtx ? ctx.custCtx.customer : null,
@@ -219,8 +231,8 @@ app.post("/api/chat", async (req, res) => {
     });
     if (quick) {
       const totalMs = Number((performance.now() - t0).toFixed(2));
-      persistChatTurn(ctx, input, quick);
-      metricsStore.record({ route: "fast", ragStage: "rule_db", totalMs, ttftMs: totalMs, grounded: true });
+      (await persistChatTurn(ctx, input, quick));
+      (await metricsStore.record({ route: "fast", ragStage: "rule_db", totalMs, ttftMs: totalMs, grounded: true }));
       return res.json({ reply: quick, conversationId: ctx.convId, source: "fast", latencyMs: totalMs });
     }
 
@@ -230,8 +242,8 @@ app.post("/api/chat", async (req, res) => {
       const hit = answerCache.get(key);
       if (hit && Date.now() - hit.t < CACHE_MS) {
         const totalMs = Number((performance.now() - t0).toFixed(2));
-        persistChatTurn(ctx, input, hit.reply);
-        metricsStore.record({ route: "cache", ragStage: "cache", totalMs, ttftMs: totalMs, grounded: true });
+        (await persistChatTurn(ctx, input, hit.reply));
+        (await metricsStore.record({ route: "cache", ragStage: "cache", totalMs, ttftMs: totalMs, grounded: true }));
         return res.json({ reply: hit.reply, conversationId: ctx.convId, source: "cache", latencyMs: totalMs });
       }
     }
@@ -254,8 +266,8 @@ app.post("/api/chat", async (req, res) => {
     if (canCache && source === "ai" && grounded && reply && reply.trim()) {
       answerCache.set(key, { reply, t: Date.now() });
     }
-    persistChatTurn(ctx, input, reply);
-    metricsStore.record({
+    (await persistChatTurn(ctx, input, reply));
+    (await metricsStore.record({
       route: source,
       ragStage: hits[0] ? hits[0].stage : "none",
       ragMs,
@@ -266,7 +278,7 @@ app.post("/api/chat", async (req, res) => {
       tokPerSec: llmStats.tokPerSec || 0,
       topRagScore: hits[0] ? hits[0].score : 0,
       grounded,
-    });
+    }));
     res.json({ reply, conversationId: ctx.convId, source, latencyMs: totalMs, grounded });
   } catch (e) {
     console.error(e.message);
@@ -283,8 +295,8 @@ app.post("/api/chat-stream", async (req, res) => {
     const input = readChatInput(req);
     if (!input.message) return res.status(400).end("Anh/chị hãy nhập câu hỏi nhé.");
 
-    const ctx = prepareChatContext(req, input);
-    const productRows = getVisibleDishes();
+    const ctx = (await prepareChatContext(req, input));
+    const productRows = (await getVisibleDishes());
 
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache");
@@ -299,8 +311,8 @@ app.post("/api/chat-stream", async (req, res) => {
       const totalMs = Number((performance.now() - t0).toFixed(2));
       res.setHeader("X-Chat-Source", "fast");
       res.setHeader("X-Chat-Latency-Ms", String(totalMs));
-      persistChatTurn(ctx, input, quick);
-      metricsStore.record({ route: "fast", ragStage: "rule_db", totalMs, ttftMs: totalMs, grounded: true });
+      (await persistChatTurn(ctx, input, quick));
+      (await metricsStore.record({ route: "fast", ragStage: "rule_db", totalMs, ttftMs: totalMs, grounded: true }));
       return res.end(quick);
     }
 
@@ -312,8 +324,8 @@ app.post("/api/chat-stream", async (req, res) => {
         const totalMs = Number((performance.now() - t0).toFixed(2));
         res.setHeader("X-Chat-Source", "cache");
         res.setHeader("X-Chat-Latency-Ms", String(totalMs));
-        persistChatTurn(ctx, input, hit.reply);
-        metricsStore.record({ route: "cache", ragStage: "cache", totalMs, ttftMs: totalMs, grounded: true });
+        (await persistChatTurn(ctx, input, hit.reply));
+        (await metricsStore.record({ route: "cache", ragStage: "cache", totalMs, ttftMs: totalMs, grounded: true }));
         return res.end(hit.reply);
       }
     }
@@ -344,8 +356,8 @@ app.post("/api/chat-stream", async (req, res) => {
       const totalMs = Number((performance.now() - t0).toFixed(2));
       const grounded = checkPriceGrounding(full, productRows, hits);
       if (canCache && source === "ai" && grounded) answerCache.set(key, { reply: full, t: Date.now() });
-      persistChatTurn(ctx, input, full);
-      metricsStore.record({
+      (await persistChatTurn(ctx, input, full));
+      (await metricsStore.record({
         route: source,
         ragStage: hits[0] ? hits[0].stage : "none",
         ragMs,
@@ -356,7 +368,7 @@ app.post("/api/chat-stream", async (req, res) => {
         tokPerSec: llmStats.tokPerSec || 0,
         topRagScore: hits[0] ? hits[0].score : 0,
         grounded,
-      });
+      }));
     }
     res.end();
   } catch (e) {
@@ -373,9 +385,22 @@ app.use((err, req, res, next) => {
   res.status(code).json({ error: code === 413 ? "Dữ liệu gửi lên quá lớn" : code < 500 ? "Yêu cầu không hợp lệ" : "Lỗi máy chủ" });
 });
 
-app.listen(PORT, () => {
+async function start() {
+  await ready;
+  if (db.provider === "postgres" && !process.env.SUPABASE_URL) {
+    throw new Error("Cần SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY để lưu ảnh ngoài Render");
+  }
+  return app.listen(PORT, () => {
   console.log(`Server chạy tại http://localhost:${PORT}`);
+  console.log(`Lưu trữ: database=${db.provider}, images=${mediaStore.provider}`);
   warmup({ withEmbed: rag.hasExternalDocs() })
     .then(() => console.log("Đã nạp sẵn mô hình AI"))
     .catch((e) => console.warn("Chưa nạp được mô hình (Ollama đã chạy chưa?):", e.message));
+  });
+}
+
+start().catch(async (error) => {
+  console.error("Không khởi động được backend:", error.code || error.message);
+  await db.close();
+  process.exitCode = 1;
 });

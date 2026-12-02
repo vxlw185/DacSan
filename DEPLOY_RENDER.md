@@ -1,5 +1,7 @@
 # Chạy trên Render và điện thoại
 
+**Render Free:** dùng hướng dẫn [Supabase](SUPABASE_SETUP.md) để DB và ảnh không phụ thuộc ổ tạm. Phần persistent disk bên dưới chỉ dành cho dịch vụ có disk thật.
+
 Triển khai một **Web Service** để Express phục vụ cả frontend và API trên cùng địa chỉ HTTPS.
 
 - Repository: `https://github.com/vxlw185/DacSan`
@@ -25,7 +27,7 @@ LLM_API_KEY=<API key của bạn>
 LLM_MODEL=<tên model của nhà cung cấp>
 ```
 
-Khi dùng cấu hình này, bỏ biến `OLLAMA_MODEL` trên Render vì code hiện tại ưu tiên biến đó trước `LLM_MODEL`. Không đưa API key vào frontend hoặc Git. Nếu dùng Ollama trên máy chủ riêng, cấu hình `LLM_PROVIDER=ollama`, `OLLAMA_HOST` và `OLLAMA_MODEL` tương ứng.
+Khi dùng cấu hình này, `LLM_MODEL` là model của API; `OLLAMA_MODEL` chỉ được dùng cho chế độ Ollama. Không đưa API key vào frontend hoặc Git. Nếu dùng Ollama trên máy chủ riêng, cấu hình `LLM_PROVIDER=ollama`, `OLLAMA_HOST` và `OLLAMA_MODEL` tương ứng.
 
 Chatbot có luồng trả lời nhanh từ DB và tìm tài liệu dự phòng khi mô hình AI chưa sẵn sàng. Một câu trả lời nhanh thành công chưa chứng minh API mô hình hoạt động.
 
