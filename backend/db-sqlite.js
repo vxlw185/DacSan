@@ -99,6 +99,7 @@ db.exec(`
     HetHan  TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS ix_phien_taikhoan ON PhienDangNhap(LoaiTK, MaTK);
+  CREATE INDEX IF NOT EXISTS ix_phien_hethan ON PhienDangNhap(HetHan);
 
   CREATE TABLE IF NOT EXISTS DonHang (
     MaDon          INTEGER PRIMARY KEY AUTOINCREMENT,

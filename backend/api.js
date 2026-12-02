@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { createMediaStore } = require("./media");
 const { nowIso, normPhone, isPhone } = require("./db");
-const { hashPassword, verifyPassword, burnTime, newToken, hashToken, randomPassword } = require("./security");
+const { hashPasswordAsync: hashPassword, verifyPasswordAsync: verifyPassword, burnTimeAsync: burnTime, newToken, hashToken, randomPassword } = require("./security");
 
 class HttpError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -38,6 +38,7 @@ function registerApi(app, db, options = {}) {
     try { await fn(req, res); }
     catch (e) {
       if (e instanceof HttpError) return res.status(e.code).json({ error: e.message });
+      if (e.code === "SERVER_BUSY") return res.set("Retry-After", String(e.retryAfter)).status(e.status).json({ error: e.message });
       if (e.code === "23505" || e.code === "SQLITE_CONSTRAINT_UNIQUE") return res.status(409).json({ error: "Thông tin đã tồn tại, hãy tải lại và thử lại" });
       if (e.code === "STORAGE_UPLOAD_FAILED") return res.status(502).json({ error: "Chưa tải được ảnh. Hãy thử lại sau." });
       console.error(e);
@@ -98,11 +99,16 @@ function registerApi(app, db, options = {}) {
     if (fails.size > 5000) fails.clear();
   }
 
+  let nextSessionCleanup = 0;
   async function issueSession(type, id, ttlMs) {
     const token = newToken();
     const expires = new Date(Date.now() + ttlMs).toISOString();
     (await db.prepare("INSERT INTO PhienDangNhap (MaToken, LoaiTK, MaTK, HetHan) VALUES (?, ?, ?, ?)").run(hashToken(token), type, id, expires));
-    (await db.prepare("DELETE FROM PhienDangNhap WHERE HetHan <= ?").run(nowIso()));
+    if (Date.now() >= nextSessionCleanup) {
+      nextSessionCleanup = Date.now() + 60000;
+      try { await db.prepare("DELETE FROM PhienDangNhap WHERE HetHan <= ?").run(nowIso()); }
+      catch (error) { nextSessionCleanup = 0; throw error; }
+    }
     return { token, expires };
   }
 
@@ -126,7 +132,7 @@ function registerApi(app, db, options = {}) {
         : (await db.prepare("SELECT * FROM KhachHang WHERE Email = ?").get(username));
     }
     let ok = false;
-    if (acc && acc.MatKhauHash) ok = verifyPassword(password, acc.MatKhauHash); else burnTime(password);
+    if (acc && acc.MatKhauHash) ok = await verifyPassword(password, acc.MatKhauHash); else await burnTime(password);
     if (!ok) { noteFail(key); fail(401, "Sai thông tin đăng nhập"); }
     if (type === "nhanvien" && !acc.HoatDong) fail(403, "Tài khoản đã bị khóa. Hãy liên hệ quản lý cửa hàng");
     fails.delete(key);
@@ -136,7 +142,7 @@ function registerApi(app, db, options = {}) {
     const id = type === "nhanvien" ? acc.MaNV : acc.MaKH;
     (await db.prepare(`UPDATE ${type === "nhanvien" ? "NhanVien" : "KhachHang"} SET DangNhapCuoi = ? WHERE ${type === "nhanvien" ? "MaNV" : "MaKH"} = ?`).run(nowIso(), id));
     const s = (await issueSession(type, id, ttl));
-    const u = (await identify({ headers: { authorization: "Bearer " + s.token } }));
+    const u = { type, id, role: acc.VaiTro, name: acc.HoTen, username: acc.TenDangNhap, phone: acc.SoDienThoai, email: acc.Email, address: acc.DiaChi };
     res.json({ token: s.token, expires: s.expires, role: type, user: publicUser(u) });
   }));
 
@@ -158,14 +164,14 @@ function registerApi(app, db, options = {}) {
     let id;
     if (existing) {
       (await db.prepare("UPDATE KhachHang SET HoTen = ?, Email = ?, DiaChi = ?, MatKhauHash = ?, DangNhapCuoi = ? WHERE MaKH = ?")
-        .run(name, email || null, address || null, hashPassword(password), nowIso(), existing.MaKH));
+        .run(name, email || null, address || null, await hashPassword(password), nowIso(), existing.MaKH));
       id = existing.MaKH;
     } else {
       id = Number((await db.prepare("INSERT INTO KhachHang (HoTen, SoDienThoai, Email, DiaChi, MatKhauHash, DangNhapCuoi) VALUES (?, ?, ?, ?, ?, ?)")
-        .run(name, phone, email || null, address || null, hashPassword(password), nowIso())).lastInsertRowid);
+        .run(name, phone, email || null, address || null, await hashPassword(password), nowIso())).lastInsertRowid);
     }
     const s = (await issueSession("khachhang", id, 7 * DAY));
-    const u = (await identify({ headers: { authorization: "Bearer " + s.token } }));
+    const u = { type: "khachhang", id, name, phone, email: email || null, address: address || null };
     res.json({ token: s.token, expires: s.expires, role: "khachhang", user: publicUser(u) });
   }));
 
@@ -186,8 +192,8 @@ function registerApi(app, db, options = {}) {
     if (newPw.length < min || newPw.length > 200) fail(400, `Mật khẩu mới cần từ ${min} ký tự`);
     const table = u.type === "nhanvien" ? "NhanVien" : "KhachHang", pk = u.type === "nhanvien" ? "MaNV" : "MaKH";
     const acc = (await db.prepare(`SELECT MatKhauHash FROM ${table} WHERE ${pk} = ?`).get(u.id));
-    if (!acc || !verifyPassword(oldPw, acc.MatKhauHash)) fail(400, "Mật khẩu hiện tại chưa đúng");
-    (await db.prepare(`UPDATE ${table} SET MatKhauHash = ? WHERE ${pk} = ?`).run(hashPassword(newPw), u.id));
+    if (!acc || !await verifyPassword(oldPw, acc.MatKhauHash)) fail(400, "Mật khẩu hiện tại chưa đúng");
+    (await db.prepare(`UPDATE ${table} SET MatKhauHash = ? WHERE ${pk} = ?`).run(await hashPassword(newPw), u.id));
     (await db.prepare("DELETE FROM PhienDangNhap WHERE LoaiTK = ? AND MaTK = ? AND MaToken <> ?").run(u.type, u.id, u.tokenHash));
     res.json({ ok: true });
   }));
@@ -560,7 +566,7 @@ function registerApi(app, db, options = {}) {
     if (given && given.length < 8) fail(400, "Mật khẩu cần từ 8 ký tự");
     if ((await db.prepare("SELECT 1 FROM NhanVien WHERE TenDangNhap = ?").get(username))) fail(409, "Tên đăng nhập này đã có người dùng");
     const password = given || randomPassword(10);
-    const id = Number((await db.prepare("INSERT INTO NhanVien (TenDangNhap, MatKhauHash, HoTen, VaiTro, SoDienThoai) VALUES (?, ?, ?, ?, ?)").run(username, hashPassword(password), name, role, phone || null)).lastInsertRowid);
+    const id = Number((await db.prepare("INSERT INTO NhanVien (TenDangNhap, MatKhauHash, HoTen, VaiTro, SoDienThoai) VALUES (?, ?, ?, ?, ?)").run(username, await hashPassword(password), name, role, phone || null)).lastInsertRowid);
     res.json({ id, password: given ? undefined : password });
   }));
 
@@ -583,7 +589,7 @@ function registerApi(app, db, options = {}) {
     if (!(await db.prepare("SELECT 1 FROM NhanVien WHERE MaNV = ?").get(id))) fail(404, "Không tìm thấy nhân viên");
     if (given && given.length < 8) fail(400, "Mật khẩu cần từ 8 ký tự");
     const password = given || randomPassword(10);
-    (await db.prepare("UPDATE NhanVien SET MatKhauHash = ? WHERE MaNV = ?").run(hashPassword(password), id));
+    (await db.prepare("UPDATE NhanVien SET MatKhauHash = ? WHERE MaNV = ?").run(await hashPassword(password), id));
     (await db.prepare("DELETE FROM PhienDangNhap WHERE LoaiTK = 'nhanvien' AND MaTK = ?").run(id));
     res.json({ password: given ? undefined : password });
   }));

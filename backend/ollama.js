@@ -113,7 +113,15 @@ async function embed(texts, timeoutMs = 15000) {
   return out;
 }
 
-async function chatWithStats(messages) {
+function llmHttpError(response) {
+  const error = new Error("LLM API lỗi " + response.status);
+  error.status = response.status;
+  const retry = response.headers.get("retry-after");
+  error.retryAfter = Math.max(1, Math.ceil(Number(retry) || (Date.parse(retry) - Date.now()) / 1000 || 60));
+  return error;
+}
+
+async function chatWithStats(messages, signal) {
   const model = await resolveOllamaModel();
   if (PROVIDER === "openai_compatible") {
     const t0 = performance.now();
@@ -130,9 +138,9 @@ async function chatWithStats(messages) {
         temperature: CHAT_OPTIONS.temperature,
         top_p: CHAT_OPTIONS.top_p,
       }),
-      signal: AbortSignal.timeout(45000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45000)]) : AbortSignal.timeout(45000),
     });
-    if (!r.ok) throw new Error(`LLM API lỗi ${r.status}: ${await r.text()}`);
+    if (!r.ok) { await r.body?.cancel(); throw llmHttpError(r); }
     const data = await r.json();
     const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
     const totalMs = Math.round(performance.now() - t0);
@@ -182,9 +190,9 @@ async function* chatStream(messages, signal, onStats) {
         top_p: CHAT_OPTIONS.top_p,
         stream: true,
       }),
-      signal,
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45000)]) : AbortSignal.timeout(45000),
     });
-    if (!r.ok) throw new Error(`LLM API stream lỗi ${r.status}: ${await r.text()}`);
+    if (!r.ok) { await r.body?.cancel(); throw llmHttpError(r); }
     const dec = new TextDecoder();
     let buf = "";
     let charCount = 0;

@@ -835,6 +835,13 @@ async function askStream(text, bubble, priorHistory) {
     }),
   });
   if (res.status === 404) return null; // server cũ
+  if (res.status === 429 || res.status === 503) {
+    const data = await res.json().catch(() => ({}));
+    const error = new Error(data.reply || "Trợ lý đang bận. Bạn vui lòng thử lại sau một chút.");
+    error.noFallback = true;
+    error.userMessage = error.message;
+    throw error;
+  }
   if (!res.ok || !res.body) throw new Error("stream " + res.status);
   const cid = Number(res.headers.get("X-Conversation-Id"));
   if (Number.isInteger(cid) && cid > 0) chatState.conversationId = cid;
@@ -869,7 +876,7 @@ async function sendChat(text) {
   try {
     let reply = null;
     try { reply = await askStream(text, bubble, priorHistory); }
-    catch (e) { if (bubble.classList.contains("typing")) reply = null; else throw e; }
+    catch (e) { if (e.noFallback) throw e; if (bubble.classList.contains("typing")) reply = null; else throw e; }
 
     if (reply === null) {
       const res = await fetch(API + "/api/chat", {
@@ -895,7 +902,7 @@ async function sendChat(text) {
     console.error(err);
     bubble.classList.remove("typing");
     if (!bubble.textContent || bubble.textContent.startsWith("Đang tra cứu")) {
-      bubble.textContent = "Lỗi kết nối tới hệ thống AI. Vui lòng kiểm tra lại server.";
+      bubble.textContent = err.userMessage || "Chưa kết nối được trợ lý. Bạn vui lòng thử lại sau một chút.";
     }
   } finally {
     chatBusy = false;

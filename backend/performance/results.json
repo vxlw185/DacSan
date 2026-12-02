@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-12-02T17:50:44.476Z",
+  "node": "v24.22.0",
+  "environment": "Local loopback HTTP, PostgreSQL WASM/PGlite with serialized test pool; fake AI 150ms, capacity 3. Not a Render/Supabase/Groq capacity claim.",
+  "results": [
+    {
+      "label": "baseline",
+      "report": [
+        {
+          "name": "login-burst",
+          "users": 10,
+          "requests": 10,
+          "elapsedMs": 926.6,
+          "requestsPerSecond": 10.8,
+          "p50Ms": 528.9,
+          "p95Ms": 918.8,
+          "healthP95Ms": 872.9,
+          "statuses": {
+            "200": 10
+          },
+          "rssMB": 545.3,
+          "eventLoopP95Ms": 715.7
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 10,
+          "requests": 90,
+          "elapsedMs": 674,
+          "requestsPerSecond": 133.5,
+          "p50Ms": 60.2,
+          "p95Ms": 154.7,
+          "healthP95Ms": 187.7,
+          "statuses": {
+            "200": 90
+          },
+          "rssMB": 551.5,
+          "eventLoopP95Ms": 73.3
+        },
+        {
+          "name": "login-burst",
+          "users": 30,
+          "requests": 30,
+          "elapsedMs": 1825.9,
+          "requestsPerSecond": 16.4,
+          "p50Ms": 915.9,
+          "p95Ms": 1767.2,
+          "healthP95Ms": 1721.7,
+          "statuses": {
+            "200": 30
+          },
+          "rssMB": 552,
+          "eventLoopP95Ms": 1752.2
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 30,
+          "requests": 270,
+          "elapsedMs": 1237.1,
+          "requestsPerSecond": 218.3,
+          "p50Ms": 117.3,
+          "p95Ms": 246.6,
+          "healthP95Ms": 321.6,
+          "statuses": {
+            "200": 270
+          },
+          "rssMB": 292.8,
+          "eventLoopP95Ms": 187.4
+        },
+        {
+          "name": "login-burst",
+          "users": 50,
+          "requests": 50,
+          "elapsedMs": 2431.1,
+          "requestsPerSecond": 20.6,
+          "p50Ms": 1171,
+          "p95Ms": 2321,
+          "healthP95Ms": 2298.6,
+          "statuses": {
+            "200": 50
+          },
+          "rssMB": 293,
+          "eventLoopP95Ms": 2374
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 50,
+          "requests": 450,
+          "elapsedMs": 2171.5,
+          "requestsPerSecond": 207.2,
+          "p50Ms": 173,
+          "p95Ms": 425.4,
+          "healthP95Ms": 601.8,
+          "statuses": {
+            "200": 450
+          },
+          "rssMB": 325.6,
+          "eventLoopP95Ms": 295.4
+        },
+        {
+          "name": "ai-burst-json-and-stream",
+          "users": 50,
+          "requests": 50,
+          "elapsedMs": 429.6,
+          "requestsPerSecond": 116.4,
+          "p50Ms": 348.1,
+          "p95Ms": 424,
+          "healthP95Ms": 169.7,
+          "statuses": {
+            "200": 50
+          },
+          "rssMB": 340.7,
+          "eventLoopP95Ms": 176.4,
+          "upstream": {
+            "requests": 50,
+            "rejected": 47,
+            "active": 0,
+            "peak": 3
+          },
+          "aiReplies": 3,
+          "busy": 0,
+          "fallbackReplies": 47
+        },
+        {
+          "name": "cache-isolation-and-stock-change",
+          "personalCalls": 1,
+          "guestCallsBeforeChange": 1,
+          "guestCallsAfterChange": 1
+        }
+      ]
+    },
+    {
+      "label": "optimized",
+      "report": [
+        {
+          "name": "login-burst",
+          "users": 10,
+          "requests": 10,
+          "elapsedMs": 385.7,
+          "requestsPerSecond": 25.9,
+          "p50Ms": 239.4,
+          "p95Ms": 384.7,
+          "healthP95Ms": 77,
+          "statuses": {
+            "200": 10
+          },
+          "rssMB": 345.1,
+          "eventLoopP95Ms": 29.9
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 10,
+          "requests": 90,
+          "elapsedMs": 613.7,
+          "requestsPerSecond": 146.6,
+          "p50Ms": 49,
+          "p95Ms": 158.9,
+          "healthP95Ms": 235.1,
+          "statuses": {
+            "200": 90
+          },
+          "rssMB": 352.2,
+          "eventLoopP95Ms": 78.2
+        },
+        {
+          "name": "login-burst",
+          "users": 30,
+          "requests": 30,
+          "elapsedMs": 950.8,
+          "requestsPerSecond": 31.6,
+          "p50Ms": 487.1,
+          "p95Ms": 922.9,
+          "healthP95Ms": 29.1,
+          "statuses": {
+            "200": 30
+          },
+          "rssMB": 338.1,
+          "eventLoopP95Ms": 21.8
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 30,
+          "requests": 270,
+          "elapsedMs": 1406,
+          "requestsPerSecond": 192,
+          "p50Ms": 119.9,
+          "p95Ms": 298.4,
+          "healthP95Ms": 304.2,
+          "statuses": {
+            "200": 270
+          },
+          "rssMB": 342.5,
+          "eventLoopP95Ms": 228.6
+        },
+        {
+          "name": "login-burst",
+          "users": 50,
+          "requests": 50,
+          "elapsedMs": 1520.3,
+          "requestsPerSecond": 32.9,
+          "p50Ms": 803.6,
+          "p95Ms": 1460.3,
+          "healthP95Ms": 13.1,
+          "statuses": {
+            "200": 50
+          },
+          "rssMB": 343,
+          "eventLoopP95Ms": 22.5
+        },
+        {
+          "name": "browse-chat-checkout",
+          "users": 50,
+          "requests": 450,
+          "elapsedMs": 1746,
+          "requestsPerSecond": 257.7,
+          "p50Ms": 144.7,
+          "p95Ms": 360.3,
+          "healthP95Ms": 378.6,
+          "statuses": {
+            "200": 450
+          },
+          "rssMB": 340.5,
+          "eventLoopP95Ms": 293.1
+        },
+        {
+          "name": "ai-burst-json-and-stream",
+          "users": 50,
+          "requests": 50,
+          "elapsedMs": 974.8,
+          "requestsPerSecond": 51.3,
+          "p50Ms": 103.5,
+          "p95Ms": 971.7,
+          "healthP95Ms": 46.2,
+          "statuses": {
+            "200": 15,
+            "429": 35
+          },
+          "rssMB": 352.9,
+          "eventLoopP95Ms": 19.9,
+          "upstream": {
+            "requests": 15,
+            "rejected": 0,
+            "active": 0,
+            "peak": 3
+          },
+          "aiReplies": 15,
+          "busy": 35,
+          "fallbackReplies": 0
+        },
+        {
+          "name": "cache-isolation-and-stock-change",
+          "personalCalls": 2,
+          "guestCallsBeforeChange": 1,
+          "guestCallsAfterChange": 2
+        }
+      ]
+    }
+  ]
+}

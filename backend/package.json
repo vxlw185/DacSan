@@ -11,7 +11,8 @@
     "eval": "node eval.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "backup": "node backup-db.js",
-    "migrate:supabase": "node migrate-supabase.js"
+    "migrate:supabase": "node migrate-supabase.js",
+    "perf": "node performance/run.js"
   },
   "keywords": [],
   "author": "",

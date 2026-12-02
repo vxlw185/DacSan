@@ -72,6 +72,8 @@ Supabase Free có hạn mức và có thể pause sau thời gian không hoạt 
 
 ## 6. Chạy local và kiểm thử
 
+Kết quả kiểm thử tải 10/30/50 khách và giới hạn vận hành: [báo cáo hiệu năng](backend/performance/README.md). Đây là số liệu local với DB/AI thử nghiệm, không phải cam kết sức tải của gói Free.
+
 ### Lỗi SELF_SIGNED_CERT_IN_CHAIN
 
 Backend có sẵn CA công khai Supabase Root 2021 và tự dùng cho hostname PostgreSQL của Supabase. URI chứa `sslmode` không ghi đè cấu hình CA. Giữ `PGSSL` ở mặc định; không đặt `NODE_TLS_REJECT_UNAUTHORIZED=0`.

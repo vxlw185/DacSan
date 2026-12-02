@@ -4,6 +4,8 @@ const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
+const { createHash } = require("node:crypto");
+const { createWorkLimiter, BoundedCache, envInt } = require("./limits");
 const { db, ready } = require("./db");
 const { createMediaStore } = require("./media");
 const { registerApi } = require("./api");
@@ -71,9 +73,15 @@ const getCustomerUser = async (req) => {
 };
 
 // Câu hỏi độc lập (không phụ thuộc ngữ cảnh trước / thông tin cá nhân) đã trả lời trong 10 phút thì trả ngay
-const answerCache = new Map();
+const answerCache = new BoundedCache({ maxEntries: envInt("CHAT_CACHE_ENTRIES", 200, 1, 1000) });
+const aiWork = createWorkLimiter({
+  concurrency: envInt("AI_CONCURRENCY", 3, 1, 10),
+  maxQueue: envInt("AI_MAX_QUEUE", 12, 0, 100),
+  maxPerMinute: envInt("AI_REQUESTS_PER_MINUTE", 20, 1, 1000),
+  queueTimeoutMs: 10000,
+});
 const CACHE_MS = 10 * 60 * 1000;
-const cacheKey = (m) => m.trim().toLowerCase().replace(/\s+/g, " ");
+const cacheKey = (m, rows) => createHash("sha256").update(JSON.stringify(rows)).update(m.trim().toLowerCase().replace(/\s+/g, " ")).digest("hex");
 const isContextOrPersonal = (m) => /đơn|của tôi|mình|tôi đã|món đó|món này|cái đó|cái này|loại đó|loại này|nó\b/i.test(m);
 
 const SYSTEM_PROMPT =
@@ -212,12 +220,15 @@ app.get("/api/admin/chatbot/metrics", (req, res, next) => {
   if (app.locals.needStaff) return app.locals.needStaff(req, res, next);
   next();
 }, async (req, res) => {
-  res.json({ engine: LLM_INFO, ...(await metricsStore.summary(500)) });
+  res.json({ engine: LLM_INFO, ...(await metricsStore.summary(500)), resources: { ai: aiWork.stats, cacheEntries: answerCache.entries.size, cacheBytes: answerCache.bytes } });
 });
 
 /* ================= Chatbot trả lời nhanh & AI ================= */
 app.post("/api/chat", async (req, res) => {
   const t0 = performance.now();
+  const ac = new AbortController();
+  res.on("close", () => { if (!res.writableEnded) ac.abort(); });
+  let releaseAI;
   try {
     const input = readChatInput(req);
     if (!input.message) return res.status(400).json({ reply: "Anh/chị hãy nhập câu hỏi nhé." });
@@ -236,8 +247,8 @@ app.post("/api/chat", async (req, res) => {
       return res.json({ reply: quick, conversationId: ctx.convId, source: "fast", latencyMs: totalMs });
     }
 
-    const canCache = ctx.history.length === 0 && !isContextOrPersonal(input.message);
-    const key = cacheKey(input.message);
+    const canCache = !ctx.customerUser && ctx.history.length === 0 && !isContextOrPersonal(input.message);
+    const key = canCache ? cacheKey(input.message, productRows) : null;
     if (canCache) {
       const hit = answerCache.get(key);
       if (hit && Date.now() - hit.t < CACHE_MS) {
@@ -248,15 +259,18 @@ app.post("/api/chat", async (req, res) => {
       }
     }
 
+    releaseAI = await aiWork.acquire({ signal: ac.signal });
     const { msgs, hits, ragMs } = await buildMessages(input.message, ctx.history, productRows, ctx.custCtx);
     let reply;
     let source = "ai";
     let llmStats = {};
     try {
-      const out = await chatWithStats(msgs);
+      const out = await chatWithStats(msgs, ac.signal);
       reply = out.text;
       llmStats = out.stats || {};
     } catch (aiErr) {
+      if (ac.signal.aborted) throw aiErr;
+      if (aiErr.status === 429) aiWork.pause((aiErr.retryAfter || 60) * 1000);
       console.error("Ollama /api/chat lỗi:", aiErr.message);
       reply = fallbackFromHits(hits);
       source = "fallback";
@@ -281,8 +295,12 @@ app.post("/api/chat", async (req, res) => {
     }));
     res.json({ reply, conversationId: ctx.convId, source, latencyMs: totalMs, grounded });
   } catch (e) {
+    if (e.code === "SERVER_BUSY") return res.set("Retry-After", String(e.retryAfter)).status(e.status).json({ reply: e.message });
+    if (ac.signal.aborted) return;
     console.error(e.message);
     res.status(500).json({ reply: null });
+  } finally {
+    releaseAI?.();
   }
 });
 
@@ -291,6 +309,7 @@ app.post("/api/chat-stream", async (req, res) => {
   const t0 = performance.now();
   const ac = new AbortController();
   res.on("close", () => { if (!res.writableEnded) ac.abort(); });
+  let releaseAI;
   try {
     const input = readChatInput(req);
     if (!input.message) return res.status(400).end("Anh/chị hãy nhập câu hỏi nhé.");
@@ -316,8 +335,8 @@ app.post("/api/chat-stream", async (req, res) => {
       return res.end(quick);
     }
 
-    const canCache = ctx.history.length === 0 && !isContextOrPersonal(input.message);
-    const key = cacheKey(input.message);
+    const canCache = !ctx.customerUser && ctx.history.length === 0 && !isContextOrPersonal(input.message);
+    const key = canCache ? cacheKey(input.message, productRows) : null;
     if (canCache) {
       const hit = answerCache.get(key);
       if (hit && Date.now() - hit.t < CACHE_MS) {
@@ -330,6 +349,7 @@ app.post("/api/chat-stream", async (req, res) => {
       }
     }
 
+    releaseAI = await aiWork.acquire({ signal: ac.signal });
     res.setHeader("X-Chat-Source", "ai");
     const { msgs, hits, ragMs } = await buildMessages(input.message, ctx.history, productRows, ctx.custCtx);
     let full = "";
@@ -343,6 +363,7 @@ app.post("/api/chat-stream", async (req, res) => {
         res.write(piece);
       }
     } catch (aiErr) {
+      if (aiErr.status === 429) aiWork.pause((aiErr.retryAfter || 60) * 1000);
       if (aiErr.name === "AbortError") throw aiErr;
       console.error("Ollama /api/chat-stream lỗi:", aiErr.message);
       if (!full.trim()) {
@@ -372,9 +393,12 @@ app.post("/api/chat-stream", async (req, res) => {
     }
     res.end();
   } catch (e) {
+    if (e.code === "SERVER_BUSY") return res.type("application/json").set("Retry-After", String(e.retryAfter)).status(e.status).json({ reply: e.message });
     if (e.name !== "AbortError") console.error(e.message);
     if (!res.headersSent) res.status(500).json({ reply: null });
     else res.end();
+  } finally {
+    releaseAI?.();
   }
 });
 
