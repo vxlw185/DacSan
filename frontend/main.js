@@ -1,5 +1,6 @@
 /* ================= Cấu hình ================= */
-const API = "http://localhost:3000";
+// Gọi backend trên cùng địa chỉ với trang web (Render hoặc máy chạy local).
+const API = window.location.origin;
 const FREE_SHIP_FROM = 500000;   // đổi số này nếu cửa hàng có mức miễn phí vận chuyển khác (đặt 0 để ẩn)
 const HOME_PER_GROUP = 4;        // số món mỗi nhóm hiển thị ở trang chủ
 
@@ -89,7 +90,7 @@ async function loadProducts() {
   } catch (err) {
     $("#product-list").innerHTML =
       '<div class="empty"><i class="ti ti-plug-connected-x"></i><h3>Không tải được dữ liệu sản phẩm</h3>' +
-      '<p>Hãy kiểm tra server (node server.js) đã chạy ở ' + esc(API) + ' chưa.</p>' +
+      '<p>Chưa kết nối được cửa hàng. Vui lòng đợi một chút rồi thử lại.</p>' +
       '<button class="btn-main" id="retry">Thử lại</button></div>';
   }
 }

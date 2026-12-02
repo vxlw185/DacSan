@@ -1,5 +1,6 @@
 /* Dùng chung cho login.html và admin.html (index.html có main.js riêng) */
-const API = "http://localhost:3000";
+// Gọi backend trên cùng địa chỉ với trang web (Render hoặc máy chạy local).
+const API = window.location.origin;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
@@ -21,7 +22,7 @@ async function api(path, { method = "GET", body, auth = true } = {}) {
   try {
     res = await fetch(API + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
   } catch {
-    throw new Error("Không kết nối được máy chủ. Hãy kiểm tra server (node server.js) đã chạy chưa.");
+    throw new Error("Chưa kết nối được cửa hàng. Vui lòng đợi một chút rồi thử lại.");
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
