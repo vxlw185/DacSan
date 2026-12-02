@@ -31,9 +31,38 @@ Chatbot có luồng trả lời nhanh từ DB và tìm tài liệu dự phòng k
 
 ## Dữ liệu SQLite
 
-Backend đọc `backend/shop.db` mặc định; dữ liệu trên Render độc lập với máy tính cá nhân. Muốn giữ các thay đổi sau khi restart hoặc deploy, gắn persistent disk và đặt `DB_FILE` tới file SQLite trên disk (thư mục cha phải tồn tại). Sao chép dữ liệu hiện có sang đó trước khi đổi đường dẫn nếu muốn giữ dữ liệu cũ.
+Backend đọc `backend/shop.db` mặc định; dữ liệu trên Render độc lập với máy tính cá nhân. Có file DB trong Git chưa đủ để giữ đơn hàng mới trên Render.
 
-Ảnh tải lên được lưu trong `backend/images`; muốn giữ ảnh cũng cần đưa thư mục này vào vùng lưu trữ bền vững. Tham khảo https://render.com/docs/disks.
+**Sao lưu dữ liệu đang chạy trước khi thêm disk hoặc redeploy.** Việc thêm disk sẽ kích hoạt deploy. Không dùng bản DB trong Git thay cho bản đang chạy nếu đã có đơn hàng mới. Nếu chưa xuất được DB/ảnh hiện có, chưa thực hiện chuyển vùng lưu trữ.
+
+Khi có quyền Shell/SSH, có thể sao lưu SQLite đang chạy bằng lệnh sau từ gốc repo (thay tên file đích mỗi lần):
+
+```sh
+npm --prefix backend run backup -- /tmp/shop-backup-20261202.db
+```
+
+Lệnh dùng SQLite backup API để lấy cả dữ liệu WAL và từ chối ghi đè file đã tồn tại. Tải file sao lưu và thư mục ảnh hiện có về máy trước khi redeploy. Bản sao lưu có thông tin khách hàng và phiên đăng nhập, nên lưu riêng, không commit vào Git. File trong `/tmp` cũng không phải lưu trữ bền vững.
+
+Để giữ SQLite và ảnh, dùng Web Service có persistent disk, ví dụ mount tại `/var/data`, rồi đặt:
+
+```text
+DB_FILE=/var/data/shop.db
+IMAGES_DIR=/var/data/images
+```
+
+Khôi phục file DB đã sao lưu và ảnh vào đúng vị trí trước khi chạy app với cấu hình mới. Backend tạo thư mục cha còn thiếu nhưng **không tự chép dữ liệu cũ**: nếu đường dẫn DB mới chưa có file, nó sẽ tạo DB mới, không tự mang sản phẩm/đơn hàng từ DB cũ sang. Ảnh đi kèm repo vẫn được phục vụ dự phòng từ `backend/images`.
+
+Thư mục tồn tại không chứng minh có persistent disk: phải kiểm tra mục **Disks** trên Render và Mount Path thực tế. Gói Free không hỗ trợ persistent disk; với gói đó cần chuyển sang DB bên ngoài và kho ảnh bên ngoài để giữ dữ liệu lâu dài (code SQLite hiện tại chưa hỗ trợ PostgreSQL chỉ bằng cách thêm URL). Tham khảo [Persistent Disks](https://render.com/docs/disks) và [Free instances](https://render.com/docs/free).
+
+Sau khi chuyển, tạo một đơn thử rồi restart/redeploy, kiểm tra đơn, tồn kho và ảnh vẫn còn. Kiểm thử local chỉ chứng minh app giữ dữ liệu khi cùng thư mục được giữ lại; không chứng minh disk đã gắn trên Render.
+
+## Kiểm thử nghiệp vụ tự động
+
+```sh
+npm --prefix backend test
+```
+
+Bộ kiểm thử tự tạo DB và thư mục ảnh tạm, chạy backend thật, kiểm tra đăng ký/đăng nhập, phân quyền, tính tiền theo DB, trừ kho, rollback đơn lỗi, hủy đơn hoàn kho một lần, xử lý trạng thái, mua đồng thời, ảnh tải lên, backup SQLite và restart. Không tạo đơn trên web thật hoặc sửa `backend/shop.db` hiện tại.
 
 ## Kiểm tra sau deploy
 

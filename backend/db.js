@@ -20,7 +20,8 @@ const path = require("path");
 const fs = require("fs");
 const { hashPassword, randomPassword } = require("./security");
 
-const DB_FILE = process.env.DB_FILE || path.join(__dirname, "shop.db");
+const DB_FILE = path.resolve(process.env.DB_FILE || path.join(__dirname, "shop.db"));
+fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
 const db = new Database(DB_FILE);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");

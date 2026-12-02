@@ -14,7 +14,7 @@ const rag = require("./rag");
 const { search } = rag;
 
 const PORT = Number(process.env.PORT || 3000);
-const IMAGES_DIR = path.join(__dirname, "images");
+const IMAGES_DIR = path.resolve(process.env.IMAGES_DIR || path.join(__dirname, "images"));
 const FRONTEND_DIR = [
   path.join(__dirname, "..", "frontend"),
   path.join(__dirname, "frontend"),
@@ -26,6 +26,8 @@ const app = express();
 app.use(cors({ exposedHeaders: ["X-Conversation-Id", "X-Chat-Source", "X-Chat-Latency-Ms"] }));
 app.use(express.json({ limit: "3mb" })); // ảnh món tải lên được gửi dạng base64
 app.use("/images", express.static(IMAGES_DIR));
+// Ảnh đi kèm code vẫn truy cập được khi ảnh mới được lưu trên persistent disk.
+app.use("/images", express.static(path.join(__dirname, "images")));
 app.use(express.static(FRONTEND_DIR));
 
 const qVisibleDishes = db.prepare("SELECT * FROM MonAn WHERE COALESCE(HienThi, 1) = 1 ORDER BY MaMon");
