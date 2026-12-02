@@ -1,6 +1,7 @@
 const { AsyncLocalStorage } = require("node:async_hooks");
 const { Pool, types } = require("pg");
 const metadata = require("./metadata.json");
+const { postgresConnectionOptions } = require("./tls");
 types.setTypeParser(20, Number);
 const identifiers = new Set(metadata.identifiers);
 const tables = new Set(metadata.tables);
@@ -22,10 +23,8 @@ function postgresSql(sql) {
 
 function createPostgresDatabase(connectionString, suppliedPool) {
   const pool = suppliedPool || new Pool({
-    connectionString, max: 5, connectionTimeoutMillis: 15000, idleTimeoutMillis: 30000,
-    ssl: process.env.PGSSL === "disable" ? false : {
-      rejectUnauthorized: true, ...(process.env.PGSSL_CA ? { ca: process.env.PGSSL_CA.replace(/\\n/g, "\n") } : {}),
-    },
+    ...postgresConnectionOptions(connectionString),
+    max: 5, connectionTimeoutMillis: 15000, idleTimeoutMillis: 30000,
   });
   pool.on?.("error", (error) => console.error("PostgreSQL pool:", error.code || error.name));
   const context = new AsyncLocalStorage();

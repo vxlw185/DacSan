@@ -72,6 +72,12 @@ Supabase Free có hạn mức và có thể pause sau thời gian không hoạt 
 
 ## 6. Chạy local và kiểm thử
 
+### Lỗi SELF_SIGNED_CERT_IN_CHAIN
+
+Backend có sẵn CA công khai Supabase Root 2021 và tự dùng cho hostname PostgreSQL của Supabase. URI chứa `sslmode` không ghi đè cấu hình CA. Giữ `PGSSL` ở mặc định; không đặt `NODE_TLS_REJECT_UNAUTHORIZED=0`.
+
+Nếu project chuyển sang CA khác, tải chứng chỉ CA tại Supabase → Database Settings → SSL Configuration, mở file PEM và đặt toàn bộ nội dung vào biến `PGSSL_CA` trên Render. Không cần private key. Triển khai lại bản mới rồi kiểm tra `/api/health`.
+
 Không đặt `DATABASE_URL`/`DB_PROVIDER` thì app chạy SQLite local như trước. Có thể đặt `DB_PROVIDER=sqlite` để chọn rõ chế độ local. Để kiểm thử:
 
 ```sh
