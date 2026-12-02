@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặc Sản Thanh Hóa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#faf7f2;color:#333;line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+/* ── Header ── */
+header{background:linear-gradient(135deg,#b71c1c,#d32f2f);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700}
+.logo span{font-size:1.8rem}
+.header-actions{display:flex;gap:16px;align-items:center}
+.cart-btn{position:relative;background:rgba(255,255,255,.15);border:none;color:#fff;padding:10px 18px;border-radius:10px;cursor:pointer;font-size:1rem;display:flex;align-items:center;gap:8px;transition:background .2s}
+.cart-btn:hover{background:rgba(255,255,255,.25)}
+.cart-badge{background:#ffeb3b;color:#b71c1c;font-size:.75rem;font-weight:700;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;position:absolute;top:-4px;right:-4px}
+.cart-badge:empty{display:none}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(135deg,#d32f2f,#e53935);color:#fff;text-align:center;padding:36px 16px 28px}
+.hero h2{font-size:1.6rem;margin-bottom:6px}
+.hero p{opacity:.88;font-size:1rem}
+
+/* ── Filter bar ── */
+.filter-bar{max-width:1200px;margin:20px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filter-bar input{flex:1;min-width:200px;padding:10px 14px;border:1px solid #ddd;border-radius:10px;font-size:.95rem;background:#fff}
+.filter-bar select{padding:10px 14px;border:1px solid #ddd;border-radius:10px;font-size:.95rem;background:#fff}
+
+/* ── Product grid ── */
+.products{max-width:1200px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;position:relative;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.card img{width:100%;height:200px;object-fit:cover;background:#f5f5f5}
+.card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:1.05rem;margin-bottom:4px;color:#333}
+.card-body .cat{font-size:.8rem;color:#999;margin-bottom:8px}
+.card-body .price{font-size:1.2rem;font-weight:700;color:#c62828;margin-top:auto;padding-top:8px}
+.card-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px}
+.badge{padding:4px 10px;border-radius:6px;font-size:.72rem;font-weight:600;color:#fff}
+.badge-gift{background:#e65100}
+.badge-out{background:#757575}
+.card-add{margin:0 16px 16px;padding:10px;border:none;border-radius:10px;background:#b71c1c;color:#fff;font-size:.9rem;cursor:pointer;transition:background .2s}
+.card-add:hover{background:#c62828}
+.card-add:disabled{background:#ccc;cursor:not-allowed}
+.no-results{grid-column:1/-1;text-align:center;padding:40px;color:#999;font-size:1.1rem}
+
+/* ── Modal (product detail) ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#666;z-index:1}
+.modal img{width:100%;height:260px;object-fit:cover;border-radius:16px 16px 0 0}
+.modal-body{padding:24px}
+.modal-body h2{font-size:1.3rem;margin-bottom:4px}
+.modal-body .cat{color:#999;font-size:.85rem;margin-bottom:12px}
+.modal-body .price{font-size:1.4rem;font-weight:700;color:#c62828;margin-bottom:16px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:.88rem;margin-bottom:16px}
+.detail-grid dt{color:#999;font-weight:500}
+.detail-grid dd{color:#333;margin-bottom:4px}
+.modal-desc{font-size:.9rem;color:#555;margin-bottom:16px;line-height:1.7}
+.modal-add{width:100%;padding:12px;border:none;border-radius:10px;background:#b71c1c;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.modal-add:hover{background:#c62828}
+.modal-add:disabled{background:#ccc;cursor:not-allowed}
+
+/* ── Cart sidebar ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;display:none}
+.cart-overlay.open{display:block}
+.cart-panel{position:fixed;top:0;right:0;width:400px;max-width:100%;height:100%;background:#fff;z-index:301;display:none;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,.15)}
+.cart-panel.open{display:flex}
+.cart-panel-header{padding:18px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;font-weight:600}
+.cart-panel-header button{background:none;border:none;font-size:22px;cursor:pointer;color:#666}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.cart-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:.9rem;margin-bottom:2px}
+.cart-item-info .ci-price{font-size:.85rem;color:#c62828;font-weight:600}
+.cart-qty{display:flex;align-items:center;gap:6px}
+.cart-qty button{width:28px;height:28px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font-size:1rem}
+.cart-qty span{min-width:20px;text-align:center;font-size:.9rem}
+.cart-remove{background:none;border:none;color:#999;cursor:pointer;font-size:18px;padding:4px}
+.cart-empty{text-align:center;padding:40px 20px;color:#999}
+.cart-footer{border-top:1px solid #eee;padding:16px 20px}
+.cart-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.cart-total .amount{color:#c62828}
+.cart-checkout{width:100%;padding:14px;border:none;border-radius:10px;background:#b71c1c;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.cart-checkout:hover{background:#c62828}
+.cart-checkout:disabled{background:#ccc;cursor:not-allowed}
+
+/* ── Checkout modal ── */
+.checkout-form{padding:24px}
+.checkout-form h2{margin-bottom:16px;font-size:1.2rem}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.85rem;color:#666;margin-bottom:4px}
+.form-group input,.form-group textarea{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;font-family:inherit}
+.form-group textarea{resize:vertical;height:60px}
+.checkout-actions{display:flex;gap:10px;margin-top:16px}
+.checkout-actions button{flex:1;padding:12px;border:none;border-radius:10px;font-size:.95rem;cursor:pointer;font-weight:600}
+.btn-back{background:#eee;color:#333}
+.btn-submit{background:#b71c1c;color:#fff}
+.btn-submit:hover{background:#c62828}
+.order-success{text-align:center;padding:40px 24px}
+.order-success .icon{font-size:3rem;margin-bottom:12px}
+.order-success h2{color:#2e7d32;margin-bottom:8px}
+.order-success p{color:#666;margin-bottom:4px}
+
+/* ── Chat widget ── */
+.chat-toggle{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:#b71c1c;color:#fff;border:none;font-size:28px;cursor:pointer;box-shadow:0 4px 14px rgba(183,28,28,.4);z-index:100;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.chat-toggle:hover{transform:scale(1.1)}
+.chat-box{position:fixed;bottom:96px;right:24px;width:380px;max-height:520px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;flex-direction:column;z-index:100;overflow:hidden}
+.chat-box.open{display:flex}
+.chat-header{background:#b71c1c;color:#fff;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.chat-header button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:340px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.9rem;line-height:1.5;word-wrap:break-word;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:#b71c1c;color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#f0f0f0;color:#333;border-bottom-left-radius:4px}
+.msg.bot.error{background:#fff3f3;color:#c62828}
+.typing{align-self:flex-start;color:#999;font-size:.85rem;font-style:italic}
+.chat-input{display:flex;border-top:1px solid #eee;padding:10px}
+.chat-input input{flex:1;border:1px solid #ddd;border-radius:20px;padding:10px 16px;font-size:.9rem;outline:none}
+.chat-input input:focus{border-color:#b71c1c}
+.chat-input button{margin-left:8px;background:#b71c1c;color:#fff;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
+
+footer{text-align:center;padding:24px;color:#aaa;font-size:.82rem;margin-top:30px}
+@media(max-width:480px){
+  .chat-box{width:calc(100% - 16px);right:8px;bottom:88px;max-height:70vh}
+  .cart-panel{width:100%}
+  header{padding:14px 16px}
+  .logo{font-size:1.2rem}
+  .hero h2{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🏮</span> Đặc Sản Thanh Hóa</div>
+  <div class="header-actions">
+    <button class="cart-btn" id="cartBtn">🛒 Giỏ hàng <span class="cart-badge" id="cartBadge"></span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>Hương vị quê hương xứ Thanh</h2>
+  <p>Nem chua, chả tôm, bánh gai và hơn thế nữa — giao tận nhà!</p>
+</div>
+
+<div class="filter-bar">
+  <input type="text" id="searchBox" placeholder="🔍 Tìm sản phẩm...">
+  <select id="categoryFilter"><option value="">Tất cả nhóm</option></select>
+</div>
+
+<div class="products" id="productGrid"></div>
+
+<!-- Product detail modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" id="detailClose">&times;</button>
+    <img id="detailImg" src="" alt="">
+    <div class="modal-body">
+      <h2 id="detailName"></h2>
+      <div class="cat" id="detailCat"></div>
+      <div class="price" id="detailPrice"></div>
+      <p class="modal-desc" id="detailDesc"></p>
+      <dl class="detail-grid" id="detailGrid"></dl>
+      <button class="modal-add" id="detailAdd">🛒 Thêm vào giỏ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-panel-header"><span>🛒 Giỏ hàng</span><button id="cartClose">&times;</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total"><span>Tổng cộng:</span><span class="amount" id="cartTotal">0đ</span></div>
+    <button class="cart-checkout" id="cartCheckout">Đặt hàng</button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" id="checkoutClose">&times;</button>
+    <div id="checkoutContent">
+      <div class="checkout-form">
+        <h2>📋 Thông tin đặt hàng</h2>
+        <div class="form-group"><label>Họ tên *</label><input id="coName" placeholder="Nguyễn Văn A"></div>
+        <div class="form-group"><label>Số điện thoại *</label><input id="coPhone" placeholder="0912 345 678"></div>
+        <div class="form-group"><label>Địa chỉ nhận hàng *</label><input id="coAddress" placeholder="123 Lê Lợi, TP Thanh Hóa"></div>
+        <div class="form-group"><label>Ghi chú</label><textarea id="coNote" placeholder="Ví dụ: giao buổi chiều, gói làm quà..."></textarea></div>
+        <div class="checkout-actions">
+          <button class="btn-back" id="coBack">← Quay lại</button>
+          <button class="btn-submit" id="coSubmit">Xác nhận đặt hàng</button>
+        </div>
+        <p id="coError" style="color:#c62828;font-size:.85rem;margin-top:10px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chat widget -->
+<button class="chat-toggle" id="chatToggle" title="Chat với chúng tôi">💬</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>🤖 Trợ lý tư vấn</span>
+    <button id="chatClose">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Xin chào! Tôi là trợ lý bán hàng. Bạn muốn hỏi gì về đặc sản Thanh Hóa? 😊</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Nhập câu hỏi..." autocomplete="off">
+    <button id="chatSend">➤</button>
+  </div>
+</div>
+
+<footer>© 2026 Đặc Sản Thanh Hóa — Chất lượng tận tâm</footer>
+
+<script>
+const API = location.origin;
+const $ = (s) => document.getElementById(s);
+
+/* ══════════ PRODUCTS ══════════ */
+let allProducts = [];
+
+async function loadProducts() {
+  try {
+    const res = await fetch(API + "/api/products");
+    allProducts = await res.json();
+    renderCategories();
+    renderProducts();
+  } catch {
+    $("productGrid").innerHTML = '<div class="no-results">⚠️ Không tải được sản phẩm. Kiểm tra server.</div>';
+  }
+}
+
+function renderCategories() {
+  const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))].sort();
+  const sel = $("categoryFilter");
+  cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+}
+
+function fmtPrice(n) { return Number(n).toLocaleString("vi-VN") + "đ"; }
+function placeholderImg(name) { return "https://placehold.co/400x300/fce4ec/b71c1c?text=" + encodeURIComponent(name); }
+
+function renderProducts() {
+  const q = $("searchBox").value.toLowerCase();
+  const cat = $("categoryFilter").value;
+  const list = allProducts.filter(p =>
+    (!q || p.name.toLowerCase().includes(q)) &&
+    (!cat || p.category === cat)
+  );
+  const grid = $("productGrid");
+  if (!list.length) { grid.innerHTML = '<div class="no-results">Không tìm thấy sản phẩm phù hợp.</div>'; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="card" onclick="showDetail(${p.id})">
+      <img src="${p.image || placeholderImg(p.name)}" alt="${p.name}"
+           onerror="this.src='${placeholderImg(p.name)}'">
+      <div class="card-badges">
+        ${p.gift ? '<span class="badge badge-gift">🎁 Quà biếu</span>' : ''}
+        ${p.stock <= 0 ? '<span class="badge badge-out">Hết hàng</span>' : ''}
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="cat">${p.category || ''}</div>
+        <div class="price">${fmtPrice(p.price)} / ${p.unit || 'phần'}</div>
+      </div>
+      <button class="card-add" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation();addToCart(${p.id})">
+        ${p.stock <= 0 ? 'Hết hàng' : '🛒 Thêm vào giỏ'}
+      </button>
+    </div>
+  `).join("");
+}
+
+$("searchBox").addEventListener("input", renderProducts);
+$("categoryFilter").addEventListener("change", renderProducts);
+
+/* ══════════ DETAIL MODAL ══════════ */
+let currentDetail = null;
+function showDetail(id) {
+  const p = allProducts.find(x => x.id === id); if (!p) return;
+  currentDetail = p;
+  $("detailImg").src = p.image || placeholderImg(p.name);
+  $("detailImg").onerror = function(){ this.src = placeholderImg(p.name); };
+  $("detailName").textContent = p.name;
+  $("detailCat").textContent = p.category || '';
+  $("detailPrice").textContent = fmtPrice(p.price) + " / " + (p.unit || 'phần');
+  $("detailDesc").textContent = p.desc || '';
+  const fields = [
+    ["Hương vị", p.flavor], ["Xuất xứ", p.origin], ["Cách dùng", p.usage],
+    ["Bảo quản", p.storage], ["Hạn dùng", p.shelfLife], ["Dị ứng", p.allergy],
+    ["Hộp quà", p.gift ? "Có" : "Không"], ["Tồn kho", p.stock]
+  ];
+  $("detailGrid").innerHTML = fields.filter(([,v]) => v != null && v !== '').map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("detailAdd").disabled = p.stock <= 0;
+  $("detailAdd").textContent = p.stock <= 0 ? 'Hết hàng' : '🛒 Thêm vào giỏ';
+  $("detailModal").classList.add("open");
+}
+$("detailClose").onclick = () => $("detailModal").classList.remove("open");
+$("detailModal").onclick = (e) => { if (e.target === $("detailModal")) $("detailModal").classList.remove("open"); };
+$("detailAdd").onclick = () => { if (currentDetail) { addToCart(currentDetail.id); $("detailModal").classList.remove("open"); } };
+
+/* ══════════ CART ══════════ */
+let cart = JSON.parse(localStorage.getItem("dacsan_cart") || "[]"); // [{id, qty}]
+
+function saveCart() { localStorage.setItem("dacsan_cart", JSON.stringify(cart)); }
+
+function addToCart(id) {
+  const p = allProducts.find(x => x.id === id); if (!p || p.stock <= 0) return;
+  const item = cart.find(c => c.id === id);
+  if (item) { if (item.qty < p.stock) item.qty++; }
+  else cart.push({ id, qty: 1 });
+  saveCart(); updateCartBadge();
+  // quick feedback
+  const btn = document.querySelector(`.card-add[onclick*="addToCart(${id})"]`);
+  if (btn) { btn.textContent = "✓ Đã thêm"; setTimeout(() => { btn.textContent = "🛒 Thêm vào giỏ"; }, 800); }
+}
+
+function updateCartBadge() {
+  const n = cart.reduce((s, c) => s + c.qty, 0);
+  $("cartBadge").textContent = n > 0 ? n : '';
+}
+
+function openCart() {
+  $("cartOverlay").classList.add("open");
+  $("cartPanel").classList.add("open");
+  renderCart();
+}
+function closeCart() {
+  $("cartOverlay").classList.remove("open");
+  $("cartPanel").classList.remove("open");
+}
+$("cartBtn").onclick = openCart;
+$("cartClose").onclick = closeCart;
+$("cartOverlay").onclick = closeCart;
+
+function renderCart() {
+  const container = $("cartItems");
+  if (!cart.length) {
+    container.innerHTML = '<div class="cart-empty">🛒 Giỏ hàng trống</div>';
+    $("cartFooter").style.display = "none";
+    return;
+  }
+  $("cartFooter").style.display = "block";
+  let total = 0;
+  container.innerHTML = cart.map(c => {
+    const p = allProducts.find(x => x.id === c.id);
+    if (!p) return '';
+    total += p.price * c.qty;
+    return `
+      <div class="cart-item">
+        <img src="${p.image || placeholderImg(p.name)}" onerror="this.src='${placeholderImg(p.name)}'">
+        <div class="cart-item-info">
+          <h4>${p.name}</h4>
+          <div class="ci-price">${fmtPrice(p.price)} / ${p.unit || 'phần'}</div>
+        </div>
+        <div class="cart-qty">
+          <button onclick="changeQty(${c.id},-1)">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty(${c.id},1)" ${c.qty >= p.stock ? 'disabled' : ''}>+</button>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${c.id})" title="Xóa">🗑</button>
+      </div>`;
+  }).join("");
+  $("cartTotal").textContent = fmtPrice(total);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id); if (!item) return;
+  const p = allProducts.find(x => x.id === id);
+  item.qty = Math.max(1, Math.min(item.qty + delta, p ? p.stock : 99));
+  saveCart(); updateCartBadge(); renderCart();
+}
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  saveCart(); updateCartBadge(); renderCart();
+}
+
+/* ══════════ CHECKOUT ══════════ */
+$("cartCheckout").onclick = () => {
+  if (!cart.length) return;
+  closeCart();
+  $("checkoutContent").innerHTML = `
+    <div class="checkout-form">
+      <h2>📋 Thông tin đặt hàng</h2>
+      <div class="form-group"><label>Họ tên *</label><input id="coName" placeholder="Nguyễn Văn A"></div>
+      <div class="form-group"><label>Số điện thoại *</label><input id="coPhone" placeholder="0912 345 678"></div>
+      <div class="form-group"><label>Địa chỉ nhận hàng *</label><input id="coAddress" placeholder="123 Lê Lợi, TP Thanh Hóa"></div>
+      <div class="form-group"><label>Ghi chú</label><textarea id="coNote" placeholder="Ví dụ: giao buổi chiều, gói làm quà..."></textarea></div>
+      <div class="checkout-actions">
+        <button class="btn-back" onclick="document.getElementById('checkoutModal').classList.remove('open')">← Quay lại</button>
+        <button class="btn-submit" onclick="submitOrder()">Xác nhận đặt hàng</button>
+      </div>
+      <p id="coError" style="color:#c62828;font-size:.85rem;margin-top:10px"></p>
+    </div>`;
+  $("checkoutModal").classList.add("open");
+};
+
+$("checkoutClose").onclick = () => $("checkoutModal").classList.remove("open");
+$("checkoutModal").onclick = (e) => { if (e.target === $("checkoutModal")) $("checkoutModal").classList.remove("open"); };
+
+async function submitOrder() {
+  const name = ($("coName")?.value || "").trim();
+  const phone = ($("coPhone")?.value || "").trim();
+  const address = ($("coAddress")?.value || "").trim();
+  const note = ($("coNote")?.value || "").trim();
+  const errEl = $("coError");
+
+  if (!name || !phone || !address) { errEl.textContent = "Vui lòng nhập đầy đủ họ tên, SĐT và địa chỉ."; return; }
+  errEl.textContent = "";
+
+  const btn = document.querySelector(".btn-submit");
+  btn.disabled = true; btn.textContent = "Đang xử lý...";
+
+  try {
+    const res = await fetch(API + "/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer: { name, phone, address, note },
+        items: cart.map(c => ({ id: c.id, qty: c.qty })),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) { errEl.textContent = data.error || "Lỗi đặt hàng"; btn.disabled = false; btn.textContent = "Xác nhận đặt hàng"; return; }
+
+    cart = []; saveCart(); updateCartBadge();
+    $("checkoutContent").innerHTML = `
+      <div class="order-success">
+        <div class="icon">🎉</div>
+        <h2>Đặt hàng thành công!</h2>
+        <p>Mã đơn: <strong>#${data.orderId}</strong></p>
+        <p>Tổng tiền: <strong>${fmtPrice(data.total)}</strong></p>
+        <p style="margin-top:12px;color:#999">Chúng tôi sẽ liên hệ bạn sớm nhất!</p>
+        <button class="btn-submit" style="margin-top:20px;max-width:200px" onclick="document.getElementById('checkoutModal').classList.remove('open')">Đóng</button>
+      </div>`;
+  } catch {
+    errEl.textContent = "Lỗi kết nối. Vui lòng thử lại.";
+    btn.disabled = false; btn.textContent = "Xác nhận đặt hàng";
+  }
+}
+
+/* ══════════ CHAT ══════════ */
+const chatBox = $("chatBox");
+$("chatToggle").onclick = () => { chatBox.classList.toggle("open"); if (chatBox.classList.contains("open")) $("chatInput").focus(); };
+$("chatClose").onclick = () => chatBox.classList.remove("open");
+
+function addMsg(text, role) {
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+  d.textContent = text;
+  $("chatMessages").appendChild(d);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+}
+
+let sending = false;
+// Session memory stays in this tab; do not persist customer conversations to localStorage.
+let chatHistory = [];
+async function sendChat() {
+  const text = $("chatInput").value.trim();
+  if (!text || sending) return;
+  sending = true; $("chatSend").disabled = true; $("chatInput").value = "";
+  addMsg(text, "user");
+
+  const typing = document.createElement("div");
+  typing.className = "typing"; typing.textContent = "Đang trả lời...";
+  $("chatMessages").appendChild(typing);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+
+  try {
+    const res = await fetch(API + "/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, history: chatHistory }),
+    });
+    const data = await res.json();
+    typing.remove();
+    if (!res.ok || !data.reply) {
+      addMsg(data.error || "Xin lỗi, tôi chưa thể trả lời lúc này.", "bot error");
+    } else {
+      addMsg(data.reply, "bot");
+      chatHistory = [...chatHistory, { role: "user", content: text },
+        { role: "assistant", content: data.reply.slice(0, 2000) }].slice(-8);
+    }
+  } catch {
+    typing.remove();
+    addMsg("Lỗi kết nối. Vui lòng thử lại.", "bot error");
+  }
+  sending = false; $("chatSend").disabled = false; $("chatInput").focus();
+}
+$("chatSend").onclick = sendChat;
+$("chatInput").onkeydown = (e) => { if (e.key === "Enter") sendChat(); };
+
+/* ══════════ INIT ══════════ */
+loadProducts();
+updateCartBadge();
+</script>
+</body>
+</html>

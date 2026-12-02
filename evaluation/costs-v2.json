@@ -1,0 +1,13 @@
+{
+  "currency":"USD",
+  "referencePricingCheckedAt":"2026-11-30",
+  "referencePricing":{
+    "groq:openai/gpt-oss-20b":{"inputPerMillion":0.075,"outputPerMillion":0.30,"source":"https://console.groq.com/docs/model/openai/gpt-oss-20b"},
+    "groq:qwen/qwen3.8-27b":{"inputPerMillion":0.80,"outputPerMillion":4.00,"source":"https://console.groq.com/docs/model/qwen/qwen3.8-27b"}
+  },
+  "referenceAssumptions":"Giá niêm yết không cache, dùng token của lượt đã lưu. Không phải hóa đơn, không gồm retry thất bại, embedding, điện hoặc server; không dùng làm E chính thức.",
+  "measurements":{},
+  "loadMeasurements":{},
+  "measurementExample":{"variantId":"COPY_ONLY_DO_NOT_COUNT","sourceRun":"evaluation/results/REPLACE_WITH_RUN","usdPer1000ChatRequests":null,"completeScope":false,"evidence":"Điền nguồn hóa đơn/đo điện, kỳ đo, phân bổ server, retry, embedding và số lượt; không điền API key","scope":"api_and_allocated_application_cost","currency":"USD","ollamaDetails":{"energyKwhPer1000ChatRequests":null,"electricityUsdPerKwh":null,"allocatedHardwareUsdPer1000ChatRequests":null,"cpu":"","ramGb":null,"gpu":"","vramGb":null}},
+  "loadMeasurementExample":{"variantId":"COPY_ONLY_DO_NOT_COUNT","sourceRun":"evaluation/results/REPLACE_WITH_RUN","model":"REPLACE_WITH_MODEL","mode":"live","scope":"chat HTTP endpoint + configured AI provider","activeChatUsers":null,"requestsPerUserPerMinute":null,"durationMinutes":null,"requests":null,"observedPeakInFlight":null,"successRate":null,"p95Ms":null,"sessionMixups":null,"criticalErrors":null}
+}

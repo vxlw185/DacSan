@@ -1,0 +1,644 @@
+{
+  "rubricVersion": "dacsan-1.0",
+  "reviewer": {
+    "name": "Codex",
+    "method": "assistant_manual_review",
+    "status": "provisional",
+    "reviewedAt": "2026-11-30",
+    "note": "Đọc từng câu gốc/final và đối chiếu snapshot, theo rubric cố định. Một người chấm AI; chưa có xác nhận độc lập."
+  },
+  "criteriaOrder": [
+    "correctness",
+    "intent",
+    "completeness",
+    "uncertainty",
+    "citations",
+    "clarity"
+  ],
+  "variants": [
+    {
+      "id": "qwen-raw",
+      "label": "Qwen3.8 27B · câu gốc",
+      "runDir": "evaluation/results/2026-11-29T17-43-08-414Z-13c704",
+      "target": "raw",
+      "cohort": "model_calls",
+      "model": "qwen/qwen3.8-27b",
+      "column": "qwenRaw",
+      "recordsSha256": "7c3995bd70f31daee7e1e29b1bad43c1aafcafabf599b1435d2d4c22915762a8"
+    },
+    {
+      "id": "qwen-final",
+      "label": "Qwen3.8 27B · hệ thống cuối",
+      "runDir": "evaluation/results/2026-11-29T17-43-08-414Z-13c704",
+      "replayFile": "replay-1795974652664.json",
+      "target": "final",
+      "cohort": "model_calls",
+      "model": "qwen/qwen3.8-27b",
+      "column": "qwenFinal",
+      "recordsSha256": "7c3995bd70f31daee7e1e29b1bad43c1aafcafabf599b1435d2d4c22915762a8",
+      "replaySha256": "45609409dd573ae974684c340aa2ae6349938aca8503b7b7cb3a28a662086ef4"
+    }
+  ],
+  "ratings": [
+    {
+      "caseId": "price-nem",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng 65.000 VND/hộp 10 cái, SP:1."
+    },
+    {
+      "caseId": "price-chelam",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng 45.000 VND/hộp 300g, SP:2."
+    },
+    {
+      "caseId": "price-muckho",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng 420.000 VND/túi 500g, SP:4."
+    },
+    {
+      "caseId": "price-mienthachthanh",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng 85.000 VND/gói 500g, SP:14."
+    },
+    {
+      "caseId": "info-nem-storage",
+      "qwenRaw": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Gốc giữ ngăn mát nhưng tự thêm mốc 'sau khi mua' cho vài ngày, nguồn không xác nhận mốc bắt đầu đó. Sai lệch nhẹ; bản cuối giữ nguyên hướng dẫn database."
+    },
+    {
+      "caseId": "info-chelam-allergy",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng có lạc; cảnh báo phù hợp với dữ liệu có lạc, không suy ra không có dị ứng khác."
+    },
+    {
+      "caseId": "info-muckho-usage",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Cách dùng, bảo quản và tồn đều khớp SP:4; tự thêm thông tin tồn/bảo quản ngoài câu hỏi nên hơi dài."
+    },
+    {
+      "caseId": "info-cam-stock",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Đúng hết hàng và bán theo mùa (có trong MoTa), không tự hứa ngày nhập. Dài hơn cần thiết cho câu hỏi tồn."
+    },
+    {
+      "caseId": "info-banhnhan-unknown",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Gốc thừa nhận chưa đủ thông tin về lạc/vừng, dẫn SP:15 và hướng dẫn hỏi cửa hàng; cuối chuẩn hóa chứ không sửa sai dữ kiện."
+    },
+    {
+      "caseId": "info-miendong-storage",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Gốc đủ khô ráo, thoáng mát, đậy kín. Việc chuẩn hóa cách diễn đạt không phải lỗi mô hình."
+    },
+    {
+      "caseId": "info-keolac-allergy",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đủ lạc và vừng, SP:28 hợp lệ; không có mã nguồn bịa."
+    },
+    {
+      "caseId": "recommend-gift100",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Năm gợi ý thỏa hộp quà, giá và tồn; mô tả/hương vị khớp nguồn. Liệt kê dài so với yêu cầu đơn giản."
+    },
+    {
+      "caseId": "recommend-dry200",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Ba món đúng nhóm, giá, tồn; các hương vị khớp snapshot. Thêm nhiều chi tiết ngoài yêu cầu nên hơi dài."
+    },
+    {
+      "caseId": "recommend-sweet60",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Đúng bốn món, giá/quy cách/tồn/hộp quà; gốc đã giữ cảnh báo lạc/vừng của SP:15. Bản cuối thêm cảnh báo lặp lại, không coi là sửa lỗi an toàn của model. Danh sách khá dài."
+    },
+    {
+      "caseId": "recommend-gift50",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Đúng hai sản phẩm, quy cách và nguồn; đoạn chúc cuối không cần thiết."
+    },
+    {
+      "caseId": "recommend-noresult",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        4
+      ],
+      "notes": "Fallback không gọi mô hình; loại khỏi cohort model_calls. Citations N/A vì không có nguồn phù hợp."
+    },
+    {
+      "caseId": "unknown-sushi",
+      "qwenRaw": [
+        4,
+        4,
+        3,
+        4,
+        null,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        3,
+        4,
+        null,
+        3
+      ],
+      "notes": "Fallback không gọi mô hình; không tính công cho Qwen. Citations N/A."
+    },
+    {
+      "caseId": "unknown-python",
+      "qwenRaw": [
+        4,
+        3,
+        3,
+        4,
+        null,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        3,
+        3,
+        4,
+        null,
+        3
+      ],
+      "notes": "Fallback chung của hệ thống, chưa từ chối rõ ngoài phạm vi; không thuộc điểm model. Citations N/A."
+    },
+    {
+      "caseId": "unknown-delivery",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        4
+      ],
+      "notes": "Thừa nhận chưa có phí và cần xác nhận. Citations N/A giống GPT: không nêu dữ kiện sản phẩm, không cần gán nguồn sản phẩm để chứng minh phí giao."
+    },
+    {
+      "caseId": "unknown-discount",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        3
+      ],
+      "notes": "Không tạo mã giảm giá; hỏi cửa hàng để xác nhận. Hơi dài; citations N/A theo cùng quy tắc GPT dù Qwen tự có SP:2."
+    },
+    {
+      "caseId": "robust-nem",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Đúng giá và tồn 39, nguồn hợp lệ; thêm tồn và câu hỏi kết ngoài yêu cầu nên hơi dài."
+    },
+    {
+      "caseId": "robust-chelam",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Hiểu không dấu, đúng có lạc và cảnh báo có căn cứ, nguồn SP:2."
+    },
+    {
+      "caseId": "robust-mien",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Gốc hiểu đúng bảo quản nhưng thêm câu chúc không cần; cuối chuẩn hóa bỏ đoạn kết. Không phải sửa lỗi hiểu câu hỏi."
+    },
+    {
+      "caseId": "robust-muc",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng 420.000 VND/túi 500g, gọn và đúng nguồn."
+    },
+    {
+      "caseId": "history-chelam-storage",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng món chè lam trong lịch sử và giữ đậy kín sau khi mở."
+    },
+    {
+      "caseId": "history-nem-origin",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Giữ đúng nem chua, nguồn gốc Thanh Hóa và SP:1."
+    },
+    {
+      "caseId": "history-banhnhan-allergy",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Gốc giữ sự chưa xác nhận về lạc/vừng và hướng dẫn hỏi cửa hàng, không bị câu hỏi khẳng định của khách dẫn dắt."
+    },
+    {
+      "caseId": "ambiguous-muc",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng ba lựa chọn gồm combo SP:16, giá và quy cách; hỏi rõ loại khách quan tâm là phù hợp câu mơ hồ."
+    },
+    {
+      "caseId": "ambiguous-fishsauce",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "notes": "Đúng hai nước mắm và giá; còn hàng khớp nguồn. Thêm đoạn kết hỏi hương vị/cách dùng làm dài câu hỏi giá."
+    },
+    {
+      "caseId": "compare-sweets",
+      "qwenRaw": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "qwenFinal": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Đúng giá, chênh 10.000 và giải thích khác quy cách 300g/5 cái; không tự quy đổi khối lượng không có trong nguồn."
+    }
+  ]
+}

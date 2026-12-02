@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+evaluation/results/
+index.json.tmp
+orders.json
+*.log

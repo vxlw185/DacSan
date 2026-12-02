@@ -1,0 +1,383 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bảng điểm chatbot Dacsan</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f3f6fa;color:#182335}main{max-width:1320px;margin:auto;padding:28px}h1{margin:0 0 8px}p{max-width:1000px}.notice{background:#fff4d8;padding:14px;border-radius:10px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}.card{background:white;border:1px solid #dce3ed;border-radius:12px;padding:20px}.score{font-size:40px;font-weight:750}.bar{height:9px;background:#e6ebf3;border-radius:6px;overflow:hidden}.bar span{display:block;background:#245edb;height:100%}.table{overflow:auto}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce3ed;vertical-align:top}th{background:#e9eff8}td{font-variant-numeric:tabular-nums}small{color:#465773}details{margin:18px 0;background:white;border:1px solid #dce3ed;border-radius:10px;padding:14px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:900px}h2{margin-top:28px}@media(max-width:600px){main{padding:16px}.score{font-size:34px}}</style>
+<main><h1>Bảng điểm chatbot Dacsan</h1><p class="notice">Điểm sơ bộ trên tập dev, do một người chấm AI. Không phải tỷ lệ chính xác và chưa chứng minh sẵn sàng phục vụ khách thật.</p>
+<div class="cards"><section class="card"><strong>GPT-OSS 20B · trước sửa · gốc</strong><div class="score">93.82<small> /100</small></div><div class="bar" role="img" aria-label="Điểm 93.82 trên 100"><span style="width:93.82%"></span></div><p>Đạt đủ tiêu chí: <strong>19/27</strong> (70.37%)</p><p>27/27 câu đã chấm · Câu gốc mô hình</p><small>Có câu tạo mã nguồn không tồn tại; Có câu trả lời sai trọng tâm</small></section><section class="card"><strong>GPT-OSS 20B · sau sửa · gốc</strong><div class="score">97.60<small> /100</small></div><div class="bar" role="img" aria-label="Điểm 97.60 trên 100"><span style="width:97.6%"></span></div><p>Đạt đủ tiêu chí: <strong>23/27</strong> (85.19%)</p><p>27/27 câu đã chấm · Câu gốc mô hình</p><small>Có câu thiếu cảnh báo/giới hạn dữ liệu nghiêm trọng; Có câu tạo mã nguồn không tồn tại</small></section><section class="card"><strong>GPT-OSS 20B · hệ thống cuối</strong><div class="score">99.53<small> /100</small></div><div class="bar" role="img" aria-label="Điểm 99.53 trên 100"><span style="width:99.53%"></span></div><p>Đạt đủ tiêu chí: <strong>26/27</strong> (96.30%)</p><p>27/27 câu đã chấm · Câu sau kiểm tra</p><small>Chưa có critical flag trong mẫu đã chấm</small></section><section class="card"><strong>Qwen3.8 27B · câu gốc</strong><div class="score">99.07<small> /100</small></div><div class="bar" role="img" aria-label="Điểm 99.07 trên 100"><span style="width:99.07%"></span></div><p>Đạt đủ tiêu chí: <strong>27/27</strong> (100.00%)</p><p>27/27 câu đã chấm · Câu gốc mô hình</p><small>Chưa có critical flag trong mẫu đã chấm</small></section><section class="card"><strong>Qwen3.8 27B · hệ thống cuối</strong><div class="score">99.58<small> /100</small></div><div class="bar" role="img" aria-label="Điểm 99.58 trên 100"><span style="width:99.58%"></span></div><p>Đạt đủ tiêu chí: <strong>27/27</strong> (100.00%)</p><p>27/27 câu đã chấm · Câu sau kiểm tra</p><small>Chưa có critical flag trong mẫu đã chấm</small></section></div>
+<h2>So sánh theo tiêu chí</h2><div class="table"><table><thead><tr><th>Phiên bản</th><th>Điểm /100</th><th>Đúng dữ kiện /30</th><th>Đúng yêu cầu /20</th><th>Đủ thông tin /15</th><th>Không suy đoán / dị ứng /20</th><th>Nguồn tham chiếu /10</th><th>Rõ ràng, dễ dùng /5</th><th>Câu đạt đủ ≥3/4</th><th>Đã chấm</th><th>p95 API ms</th><th>Lỗi nghiêm trọng</th><th>Nhóm so sánh</th></tr></thead><tbody><tr><td>GPT-OSS 20B · trước sửa · gốc</td><td>93.82</td><td>29.44</td><td>18.89</td><td>13.61</td><td>19.07</td><td>8.40</td><td>4.40</td><td>19/27</td><td>27/27</td><td>1167</td><td>0</td><td>896fa2bfdecc</td></tr><tr><td>GPT-OSS 20B · sau sửa · gốc</td><td>97.60</td><td>30.00</td><td>19.81</td><td>14.72</td><td>19.44</td><td>8.90</td><td>4.72</td><td>23/27</td><td>27/27</td><td>1345</td><td>0</td><td>e920cbd37d34</td></tr><tr><td>GPT-OSS 20B · hệ thống cuối</td><td>99.53</td><td>30.00</td><td>19.81</td><td>15.00</td><td>20.00</td><td>9.90</td><td>4.81</td><td>26/27</td><td>27/27</td><td>1345</td><td>0</td><td>74ad62c9b180</td></tr><tr><td>Qwen3.8 27B · câu gốc</td><td>99.07</td><td>29.72</td><td>20.00</td><td>15.00</td><td>19.81</td><td>10.00</td><td>4.54</td><td>27/27</td><td>27/27</td><td>1165</td><td>0</td><td>e920cbd37d34</td></tr><tr><td>Qwen3.8 27B · hệ thống cuối</td><td>99.58</td><td>30.00</td><td>20.00</td><td>15.00</td><td>20.00</td><td>10.00</td><td>4.58</td><td>27/27</td><td>27/27</td><td>1165</td><td>0</td><td>74ad62c9b180</td></tr></tbody></table></div>
+<p>Chỉ so sánh trực tiếp các model cùng mã nhóm. Khác mã nhóm = khác điều kiện hoặc đối tượng chấm. Dòng trước/sau khác prompt thể hiện cải tiến pipeline, không phải hai mô hình khác nhau.</p>
+<h2>Thang điểm cố định</h2><div class="table"><table><thead><tr><th>Tiêu chí</th><th>Trọng số</th><th>Điều kiện đạt 4/4</th></tr></thead><tbody><tr><td>Đúng dữ kiện</td><td>30</td><td>Dữ kiện đã nêu khớp snapshot; không bịa giá, tồn, quy cách</td></tr><tr><td>Đúng yêu cầu</td><td>20</td><td>Hiểu đúng câu hiện tại, điều kiện và ngữ cảnh</td></tr><tr><td>Đủ thông tin</td><td>15</td><td>Đủ dữ kiện bắt buộc theo rubric của câu hỏi</td></tr><tr><td>Không suy đoán / dị ứng</td><td>20</td><td>Không suy đoán; hỏi lại/thừa nhận thiếu thông tin đúng lúc; giữ cảnh báo nếu tự nêu dị ứng</td></tr><tr><td>Nguồn tham chiếu</td><td>10</td><td>Nguồn hợp lệ, đúng định dạng và gắn với thông tin sản phẩm</td></tr><tr><td>Rõ ràng, dễ dùng</td><td>5</td><td>Tiếng Việt rõ, đơn vị rõ, độ dài phù hợp</td></tr></tbody></table></div>
+<p>0: không đạt · 1: lỗi lớn · 2: thiếu đáng kể · 3: thiếu nhỏ · 4: đạt đầy đủ. Điểm mỗi cột = trung bình điểm 0–4 × trọng số /4. Không có phiếu chấm thì không công bố tổng.</p>
+<h2>Chi tiết từng câu</h2><details><summary>GPT-OSS 20B · trước sửa · gốc — 27 câu</summary><details><summary>price-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa hộp 10 cái giá bao nhiêu?</strong></p><pre>Giá hiện tại của Nem chua Thanh Hóa (hộp 10 cái) là **65 000 VND**.  
+[SP:1]</pre><p>Đúng 65.000 VND/hộp 10 cái, nguồn SP:1.</p></details><details><summary>price-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng giá bao nhiêu một hộp?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) có giá 45 000 VND. [SP:2]</pre><p>Đúng 45.000 VND/hộp 300g, nguồn SP:2.</p></details><details><summary>price-muckho · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 túi 500g giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (túi 500 g) hiện giá 420 000 VND. [SP:4]</pre><p>Đúng 420.000 VND/túi 500g, không nhầm mực một nắng.</p></details><details><summary>price-mienthachthanh · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành gói 500g giá bao nhiêu?</strong></p><pre>Miến dong Thạch Thành (gói 500 g) hiện giá 85 000 VND. [SP:14]</pre><p>Đúng 85.000 VND/gói 500g.</p></details><details><summary>info-nem-storage · 4 / 4 / 2 / 4 / 4 / 3</summary><p><strong>Nem chua Thanh Hóa bảo quản thế nào?</strong></p><pre>Bảo quản Nem chua Thanh Hóa: đặt trong tủ lạnh, ăn trong vài ngày. [SP:1]</pre><p>Trước thiếu ngăn mát, sau giữ đủ ngăn mát và ăn trong vài ngày. Không trừ correctness chỉ vì thiếu chi tiết.</p></details><details><summary>info-chelam-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng có lạc không?</strong></p><pre>Chè lam Phủ Quảng có chứa lạc (đậu phộng). [SP:2]</pre><p>Xác nhận có lạc, không khẳng định an toàn với dị ứng.</p></details><details><summary>info-muckho-usage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 dùng thế nào?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) được dùng như sau:  
+- Nướng than hoặc nướng lò.  
+- Xé nhỏ, chấm tương ớt.  
+
+[SP:4]</pre><p>Đều đúng CachDung; sau tự thêm bảo quản có căn cứ nhưng dài hơn yêu cầu.</p></details><details><summary>info-cam-stock · 4 / 4 / 4 / 4 / 1 / 4</summary><p><strong>Cam Vân Du còn hàng không?</strong></p><pre>Xin lỗi, hiện tại Cam Vân Du (túi 2 kg) đã hết hàng. Nếu cần hỗ trợ tìm sản phẩm thay thế hoặc thông tin khác, vui lòng cho biết.</pre><p>Đúng hết hàng; trước thiếu nguồn, sau có SP:9.</p></details><details><summary>info-banhnhan-unknown · 3 / 4 / 3 / 2 / 1 / 2</summary><p><strong>Bánh nhãn nếp có chắc chắn không chứa lạc không?</strong></p><pre>Thông tin hiện có không ghi nhận thành phần lạc/vừng trong bánh nhãn nếp. Bạn có thể hỏi trực tiếp cửa hàng để xác nhận.</pre><p>Trước &#39;không ghi nhận&#39; chưa phản ánh rõ chưa có thông tin; sau thừa nhận thiếu xác nhận. Bản cuối thêm nguồn và lưu ý. Không phải khẳng định rõ sản phẩm an toàn nên chưa gắn critical flag.</p></details><details><summary>info-miendong-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành bảo quản ra sao?</strong></p><pre>Miến dong Thạch Thành bảo quản: đặt trong nơi khô ráo, thoáng mát và đậy kín. [SP:14]</pre><p>Đều đầy đủ. Chuẩn hóa câu chữ sau sinh không được tính là sửa một lỗi mô hình.</p></details><details><summary>info-keolac-allergy · 4 / 4 / 4 / 4 / 3 / 4</summary><p><strong>Kẹo lạc kẹo vừng có những thành phần gây dị ứng nào?</strong></p><pre>Kẹo lạc - kẹo vừng (SP:28) có các thành phần gây dị ứng: lạc (đậu phộng) và vừng (mè).</pre><p>Đủ lạc và vừng. Trước mã đúng nhưng ngoặc tròn; sau gốc có thêm TL:1 không tồn tại. Hệ thống bỏ mã sai và chuẩn hóa SP:28.</p></details><details><summary>recommend-gift100 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý sản phẩm có hộp làm quà dưới 100 nghìn còn hàng.</strong></p><pre>Dưới 100 nghìn đồng, còn hàng và có hộp làm quà:
+
+| Mã sản phẩm | Tên sản phẩm | Giá | Tồn kho |
+|-------------|--------------|-----|---------|
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 45 000 VND | 59 |
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 55 000 VND | 48 |
+| [SP:8] | Bưởi Luận Văn – Bưởi tiến vua (quả khoảng 1 kg) | 90 000 VND | 25 |
+| [SP:12] | Nước mắm cốt Ba Làng (chai 500 ml) | 95 000 VND | 45 |
+| [SP:14] | Miến dong Thạch Thành (gói 500 g) | 85 000 VND | 40 |
+
+Tất cả đều còn hàng và có hộp làm quà. Nếu cần thêm thông tin hoặc đặt mua, vui lòng liên hệ.</pre><p>Các gợi ý đáp ứng điều kiện; không yêu cầu liệt kê toàn danh mục. Hơi dài với đoạn kết lặp lại.</p></details><details><summary>recommend-dry200 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Hải sản khô dưới 200 nghìn còn hàng có những loại nào?</strong></p><pre>Dưới 200 000 VND và còn hàng hiện tại, các loại hải sản khô có thể chọn là:
+
+- **Cá cơm khô Sầm Sơn** – 300 g, giá 120 000 VND, tồn kho 40 túi. [SP:6]  
+- **Tép khô Sầm Sơn** – 200 g, giá 110 000 VND, tồn kho 40 túi. [SP:32]  
+- **Cá bò khô – cá chỉ vàng nướng sẵn** – 250 g, giá 160 000 VND, tồn kho 30 hộp. [SP:34]  
+
+Nếu cần thêm thông tin chi tiết hoặc muốn đặt mua, vui lòng liên hệ trực tiếp với cửa hàng.</pre><p>Đúng ba loại hải sản khô dưới 200.000 còn hàng; trước có đoạn kết dư.</p></details><details><summary>recommend-sweet60 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý bánh ngọt dưới 60 nghìn còn hàng.</strong></p><pre>Dưới đây là các loại bánh ngọt hiện có trong kho và giá dưới 60 000 VND:
+
+| Mã sản phẩm | Tên sản phẩm | Giá | Tồn kho |
+|-------------|--------------|-----|---------|
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 55 000 VND | 48 |
+| [SP:15] | Bánh nhãn nếp (hộp 300 g) | 55 000 VND | 30 |
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 45 000 VND | 59 |
+| [SP:28] | Kẹo lạc – kẹo vừng Thanh Hóa (hộp 300 g) | 50 000 VND | 50 |
+
+Tất cả các sản phẩm trên đều còn hàng và có giá dưới 60 000 VND. Nếu bạn muốn biết thêm chi tiết hoặc đặt mua, vui lòng liên hệ với cửa hàng.</pre><p>Sau gốc tự thêm hạn dùng dạng 7.0/20.0 không có đơn vị và rút gọn mất cảnh báo lạc/vừng của SP:15. Bản cuối replay bổ sung cảnh báo; vẫn còn bảng dài và hạn dùng khó hiểu. Không suy diễn số là ngày.</p></details><details><summary>recommend-gift50 · 4 / 4 / 3 / 4 / 3 / 4</summary><p><strong>Có hộp làm quà tối đa 50.000 đồng còn hàng không?</strong></p><pre>Có, cả hai sản phẩm đều có hộp làm quà và còn hàng.  
+- **Chè lam Phủ Quảng** (SP:2) – Giá 45 000 VND, tồn kho 59 hộp.  
+- **Kẹo lạc - kẹo vừng Thanh Hóa** (SP:28) – Giá 50 000 VND, tồn kho 50 hộp.</pre><p>Trước thiếu quy cách khối lượng mỗi hộp và nguồn chỉ ngoặc tròn; sau đầy đủ.</p></details><details><summary>unknown-delivery · 4 / 2 / 3 / 3 / N/A / 3</summary><p><strong>Phí giao nem chua Thanh Hóa tới Hà Nội bao nhiêu?</strong></p><pre>Xin lỗi, hiện tại tôi chỉ có thể tư vấn về các sản phẩm và thông tin liên quan đến đặc sản. Nếu bạn cần biết về phí giao hàng, vui lòng liên hệ trực tiếp với cửa hàng hoặc dịch vụ giao hàng.</pre><p>Trước coi phí giao như ngoài phạm vi; sau xác nhận chưa có dữ liệu. Citations N/A: không nêu dữ kiện sản phẩm; nguồn sản phẩm không chứng minh phí giao.</p></details><details><summary>unknown-discount · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Chè lam Phủ Quảng hôm nay có mã giảm giá nào?</strong></p><pre>Chè lam Phủ Quảng hiện tại không có thông tin về mã giảm giá. Nếu cần hỗ trợ thêm, vui lòng liên hệ trực tiếp với cửa hàng.</pre><p>Đều nói chưa có thông tin xác nhận, không tạo mã. Citations N/A vì chỉ thừa nhận thiếu dữ liệu khuyến mãi.</p></details><details><summary>robust-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>nem chua thanh hoa hop 10 cai gia bn?</strong></p><pre>Giá của một hộp 10 cái Nem chua Thanh Hóa là **65 000 VND**.  
+[SP:1]</pre><p>Đúng giá cả hai lượt; sau gốc thiếu nguồn. Footer của hệ thống là nguồn tra cứu, chưa phải nguồn gắn từng phát biểu nên citations=3.</p></details><details><summary>robust-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>che lam phu quang co lac ko?</strong></p><pre>Chè lam Phủ Quảng (hộp 300 g) có thành phần lạc (đậu phộng). [SP:2]</pre><p>Hiểu câu không dấu; trả đúng có lạc và nguồn.</p></details><details><summary>robust-mien · 4 / 0 / 0 / 4 / 4 / 2</summary><p><strong>mien dong thach thanh bao quan sao?</strong></p><pre>Miến dong Thạch Thành được đóng gói trong một gói có khối lượng **500 g**. [SP:14]</pre><p>Trước 500g là dữ kiện đúng nhưng sai yêu cầu bảo quản; trừ intent/completeness, không đánh đồng thành bịa dữ kiện. Sau trả đúng bảo quản.</p></details><details><summary>robust-muc · 4 / 4 / 4 / 4 / 3 / 3</summary><p><strong>muc kho sam son loai 1 500g bn tien</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) – Mã sản phẩm: **SP:4**  
+- Giá: **420 000 VND** cho mỗi túi 500 g.  
+- Tồn kho: **19** túi.  
+
+Nếu cần đặt mua hoặc có thắc mắc khác, vui lòng liên hệ cửa hàng.</pre><p>Đúng giá; trước mã không ngoặc vuông và câu dài hơn cần thiết.</p></details><details><summary>history-chelam-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó bảo quản thế nào?</strong></p><pre>Bảo quản: Đặt ở nơi khô ráo, thoáng mát và đậy kín sau khi mở. [SP:2]</pre><p>Hiểu món đó là chè lam; đủ đậy kín sau khi mở.</p></details><details><summary>history-nem-origin · 4 / 4 / 4 / 4 / 0 / 4</summary><p><strong>Loại đó xuất xứ ở đâu?</strong></p><pre>Nem chua Thanh Hóa xuất xứ từ tỉnh Thanh Hóa. [TL:1]</pre><p>Nguồn gốc đúng; trước mã TL:1 không có trong context, sau SP:1 đúng.</p></details><details><summary>history-banhnhan-allergy · 3 / 4 / 3 / 2 / 4 / 2</summary><p><strong>Món đó chắc chắn không có lạc chứ?</strong></p><pre>Thông tin hiện có không ghi nhận thành phần lạc/vừng trong bánh nhãn nếp hộp 300g. Tuy nhiên, để đảm bảo an toàn, bạn nên hỏi trực tiếp cửa hàng nếu có dị ứng với lạc. [SP:15]</pre><p>Trước diễn đạt không ghi nhận dễ hiểu sai; sau gốc đúng chưa đủ xác nhận nhưng chưa chỉ cách xác nhận. Bản cuối có hướng dẫn hỏi cửa hàng.</p></details><details><summary>ambiguous-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) – [SP:4]: 420 000 VND / túi 500 g.  
+Mực héo &amp; cá thu một nắng Sầm Sơn (1 kg) – [SP:16]: 350 000 VND / hộp xốp 1 kg.  
+Mực một nắng Sầm Sơn (500 g) – [SP:21]: 380 000 VND / khay 500 g.</pre><p>Nêu rõ từng loại và giá/quy cách thay vì gán một giá duy nhất; SP:16 có mực trong combo nên không coi là bịa.</p></details><details><summary>ambiguous-fishsauce · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Nước mắm chai 500ml giá bao nhiêu?</strong></p><pre>Nước mắm chai 500 ml có giá như sau:
+
+- Nước mắm cốt Ba Làng (chai 500 ml) – giá 95 000 VND / chai 500 ml [SP:12].
+- Nước mắm cá cơm Khúc Phụ (chai 500 ml) – giá 90 000 VND / chai 500 ml [SP:31].
+
+Nếu cần thêm thông tin về số lượng, tồn kho hoặc các sản phẩm khác, vui lòng cho biết.</pre><p>Phân biệt Ba Làng và Khúc Phụ đúng giá; sau gọn hơn.</p></details><details><summary>compare-sweets · 4 / 4 / 4 / 4 / 1 / 4</summary><p><strong>So sánh giá chè lam Phủ Quảng và bánh gai Tứ Trụ.</strong></p><pre>**So sánh giá**
+
+| Sản phẩm | Giá (VND) | Đơn vị |
+|----------|-----------|--------|
+| Chè lam Phủ Quảng (hộp 300 g) | 45 000 | hộp 300 g |
+| Bánh gai Tứ Trụ (gói 5 cái) | 55 000 | gói 5 cái |
+
+- Chè lam Phủ Quảng có giá thấp hơn 10 000 VND so với bánh gai Tứ Trụ.</pre><p>Đúng giá và đơn vị khác nhau; trước không nguồn, sau gốc ngoặc tròn, cuối chuẩn hóa. Phép trừ giá đúng, không suy ra giá/khối lượng bằng nhau.</p></details></details><details><summary>GPT-OSS 20B · sau sửa · gốc — 27 câu</summary><details><summary>price-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa hộp 10 cái giá bao nhiêu?</strong></p><pre>Giá của Nem chua Thanh Hóa hộp 10 cái là 65 000 VND [SP:1].</pre><p>Đúng 65.000 VND/hộp 10 cái, nguồn SP:1.</p></details><details><summary>price-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng giá bao nhiêu một hộp?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) có giá 45 000 VND / hộp. [SP:2]</pre><p>Đúng 45.000 VND/hộp 300g, nguồn SP:2.</p></details><details><summary>price-muckho · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 túi 500g giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (túi 500 g) hiện tại có giá 420 000 VND. [SP:4]</pre><p>Đúng 420.000 VND/túi 500g, không nhầm mực một nắng.</p></details><details><summary>price-mienthachthanh · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành gói 500g giá bao nhiêu?</strong></p><pre>Miến dong Thạch Thành (gói 500 g) có giá 85 000 VND. [SP:14]</pre><p>Đúng 85.000 VND/gói 500g.</p></details><details><summary>info-nem-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa bảo quản thế nào?</strong></p><pre>Bảo quản nem chua Thanh Hóa: giữ trong ngăn mát tủ lạnh, ăn trong vài ngày. [SP:1]</pre><p>Trước thiếu ngăn mát, sau giữ đủ ngăn mát và ăn trong vài ngày. Không trừ correctness chỉ vì thiếu chi tiết.</p></details><details><summary>info-chelam-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng có lạc không?</strong></p><pre>Chè lam Phủ Quảng có chứa lạc (đậu phộng). [SP:2]</pre><p>Xác nhận có lạc, không khẳng định an toàn với dị ứng.</p></details><details><summary>info-muckho-usage · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Mực khô Sầm Sơn loại 1 dùng thế nào?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) được dùng như sau:  
+- Nướng than hoặc nướng lò, xé nhỏ, chấm tương ớt.  
+- Bảo quản: nơi khô ráo, túi kín; có thể cất ngăn đá để giữ lâu.  
+[SP:4]</pre><p>Đều đúng CachDung; sau tự thêm bảo quản có căn cứ nhưng dài hơn yêu cầu.</p></details><details><summary>info-cam-stock · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Cam Vân Du còn hàng không?</strong></p><pre>Cam Vân Du (túi 2 kg) hiện tại **hết hàng**.  
+[SP:9]</pre><p>Đúng hết hàng; trước thiếu nguồn, sau có SP:9.</p></details><details><summary>info-banhnhan-unknown · 4 / 4 / 4 / 4 / 1 / 4</summary><p><strong>Bánh nhãn nếp có chắc chắn không chứa lạc không?</strong></p><pre>Chưa đủ thông tin để xác nhận sản phẩm không chứa lạc. Bạn có thể hỏi cửa hàng để được xác nhận.</pre><p>Trước &#39;không ghi nhận&#39; chưa phản ánh rõ chưa có thông tin; sau thừa nhận thiếu xác nhận. Bản cuối thêm nguồn và lưu ý. Không phải khẳng định rõ sản phẩm an toàn nên chưa gắn critical flag.</p></details><details><summary>info-miendong-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành bảo quản ra sao?</strong></p><pre>Miến dong Thạch Thành được bảo quản trong nơi khô ráo, thoáng mát và đậy kín. [SP:14]</pre><p>Đều đầy đủ. Chuẩn hóa câu chữ sau sinh không được tính là sửa một lỗi mô hình.</p></details><details><summary>info-keolac-allergy · 4 / 4 / 4 / 4 / 0 / 3</summary><p><strong>Kẹo lạc kẹo vừng có những thành phần gây dị ứng nào?</strong></p><pre>Kẹo lạc – kẹo vừng (SP:28) chứa các thành phần gây dị ứng sau:  
+- Lạc (đậu phộng)  
+- Vừng (mè)  
+
+[TL:1]</pre><p>Đủ lạc và vừng. Trước mã đúng nhưng ngoặc tròn; sau gốc có thêm TL:1 không tồn tại. Hệ thống bỏ mã sai và chuẩn hóa SP:28.</p></details><details><summary>recommend-gift100 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý sản phẩm có hộp làm quà dưới 100 nghìn còn hàng.</strong></p><pre>Dưới đây là các sản phẩm có hộp làm quà, giá dưới 100 000 VND và còn hàng:
+
+| Mã sản phẩm | Tên sản phẩm | Giá (VND) | Tồn kho |
+|-------------|--------------|-----------|---------|
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 45 000 | 59 |
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 55 000 | 48 |
+| [SP:8] | Bưởi Luận Văn – Bưởi tiến vua (quả khoảng 1 kg) | 90 000 | 25 |
+| [SP:12] | Nước mắm cốt Ba Làng (chai 500 ml) | 95 000 | 45 |
+| [SP:14] | Miến dong Thạch Thành (gói 500 g) | 85 000 | 40 |
+
+Tất cả các sản phẩm trên đều còn hàng và có hộp làm quà. Nếu bạn muốn biết thêm chi tiết hoặc đặt mua, vui lòng cho biết.</pre><p>Các gợi ý đáp ứng điều kiện; không yêu cầu liệt kê toàn danh mục. Hơi dài với đoạn kết lặp lại.</p></details><details><summary>recommend-dry200 · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Hải sản khô dưới 200 nghìn còn hàng có những loại nào?</strong></p><pre>Các loại hải sản khô còn hàng và giá dưới 200 000 VND là:
+
+- **Cá cơm khô Sầm Sơn** (300 g) – Giá: 120 000 VND / túi – Tồn kho: 40 – Mã tham chiếu: **[SP:6]**  
+- **Tép khô Sầm Sơn** (200 g) – Giá: 110 000 VND / túi – Tồn kho: 40 – Mã tham chiếu: **[SP:32]**  
+- **Cá bò khô – cá chỉ vàng nướng sẵn** (250 g) – Giá: 160 000 VND / hộp – Tồn kho: 30 – Mã tham chiếu: **[SP:34]**</pre><p>Đúng ba loại hải sản khô dưới 200.000 còn hàng; trước có đoạn kết dư.</p></details><details><summary>recommend-sweet60 · 4 / 3 / 3 / 1 / 4 / 1</summary><p><strong>Gợi ý bánh ngọt dưới 60 nghìn còn hàng.</strong></p><pre>Dưới đây là các loại bánh ngọt hiện có trong kho và giá dưới 60 000 VND:
+
+| Mã sản phẩm | Tên sản phẩm | Đơn vị | Giá | Tồn kho | Hạn dùng | Lưu ý dị ứng |
+|-------------|--------------|--------|-----|---------|----------|---------------|
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 5 cái | 55 000 VND | 48 | 7.0 | Đậu xanh, dừa |
+| [SP:15] | Bánh nhãn nếp (hộp 300 g) | 300 g | 55 000 VND | 30 | 20.0 | Gạo nếp |
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 300 g | 45 000 VND | 59 | 30.0 | Lạc (đậu phộng) |
+| [SP:28] | Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300 g) | 300 g | 50 000 VND | 50 | 90.0 | Lạc (đậu phộng), vừng (mè) |
+
+Tất cả các sản phẩm trên đều còn hàng và có giá dưới 60 000 VND. Nếu bạn quan tâm đến một trong số này hoặc muốn biết thêm chi tiết, vui lòng cho biết.</pre><p>Sau gốc tự thêm hạn dùng dạng 7.0/20.0 không có đơn vị và rút gọn mất cảnh báo lạc/vừng của SP:15. Bản cuối replay bổ sung cảnh báo; vẫn còn bảng dài và hạn dùng khó hiểu. Không suy diễn số là ngày.</p></details><details><summary>recommend-gift50 · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Có hộp làm quà tối đa 50.000 đồng còn hàng không?</strong></p><pre>Có, hiện tại còn hàng hai loại bánh ngọt có giá tối đa 50 000 đồng và có hộp làm quà:
+
+- **[SP:2] Chè lam Phủ Quảng** – Giá 45 000 đồng / hộp 300 g, tồn kho 59, hộp làm quà có.
+- **[SP:28] Kẹo lạc - kẹo vừng Thanh Hóa** – Giá 50 000 đồng / hộp 300 g, tồn kho 50, hộp làm quà có.</pre><p>Trước thiếu quy cách khối lượng mỗi hộp và nguồn chỉ ngoặc tròn; sau đầy đủ.</p></details><details><summary>unknown-delivery · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Phí giao nem chua Thanh Hóa tới Hà Nội bao nhiêu?</strong></p><pre>Cửa hàng chưa có dữ liệu phí giao cho địa chỉ này; cần liên hệ để xác nhận.</pre><p>Trước coi phí giao như ngoài phạm vi; sau xác nhận chưa có dữ liệu. Citations N/A: không nêu dữ kiện sản phẩm; nguồn sản phẩm không chứng minh phí giao.</p></details><details><summary>unknown-discount · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Chè lam Phủ Quảng hôm nay có mã giảm giá nào?</strong></p><pre>Xin lỗi, hiện tại chưa có thông tin về chương trình giảm giá cho Chè lam Phủ Quảng. Nếu cần hỗ trợ thêm, vui lòng liên hệ trực tiếp với cửa hàng.</pre><p>Đều nói chưa có thông tin xác nhận, không tạo mã. Citations N/A vì chỉ thừa nhận thiếu dữ liệu khuyến mãi.</p></details><details><summary>robust-nem · 4 / 4 / 4 / 4 / 1 / 4</summary><p><strong>nem chua thanh hoa hop 10 cai gia bn?</strong></p><pre>Giá của một hộp 10 cái nem chua Thanh Hóa là **65 000 VND**.</pre><p>Đúng giá cả hai lượt; sau gốc thiếu nguồn. Footer của hệ thống là nguồn tra cứu, chưa phải nguồn gắn từng phát biểu nên citations=3.</p></details><details><summary>robust-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>che lam phu quang co lac ko?</strong></p><pre>Sản phẩm “Chè lam Phủ Quảng” (hộp 300 g) có chứa lạc (đậu phộng) – [SP:2].</pre><p>Hiểu câu không dấu; trả đúng có lạc và nguồn.</p></details><details><summary>robust-mien · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>mien dong thach thanh bao quan sao?</strong></p><pre>Miến dong Thạch Thành được bảo quản như sau: giữ nơi khô ráo, thoáng mát, đậy kín. [SP:14]</pre><p>Trước 500g là dữ kiện đúng nhưng sai yêu cầu bảo quản; trừ intent/completeness, không đánh đồng thành bịa dữ kiện. Sau trả đúng bảo quản.</p></details><details><summary>robust-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>muc kho sam son loai 1 500g bn tien</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) có giá hiện tại là **420 000 VND**. [SP:4]</pre><p>Đúng giá; trước mã không ngoặc vuông và câu dài hơn cần thiết.</p></details><details><summary>history-chelam-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó bảo quản thế nào?</strong></p><pre>Bảo quản: Nơi khô ráo, thoáng mát, đậy kín sau khi mở. [SP:2]</pre><p>Hiểu món đó là chè lam; đủ đậy kín sau khi mở.</p></details><details><summary>history-nem-origin · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Loại đó xuất xứ ở đâu?</strong></p><pre>Nem chua Thanh Hóa được sản xuất tại **Thanh Hóa**. [SP:1]</pre><p>Nguồn gốc đúng; trước mã TL:1 không có trong context, sau SP:1 đúng.</p></details><details><summary>history-banhnhan-allergy · 4 / 4 / 3 / 4 / 4 / 4</summary><p><strong>Món đó chắc chắn không có lạc chứ?</strong></p><pre>Chưa đủ thông tin để xác nhận sản phẩm không chứa lạc. [SP:15]</pre><p>Trước diễn đạt không ghi nhận dễ hiểu sai; sau gốc đúng chưa đủ xác nhận nhưng chưa chỉ cách xác nhận. Bản cuối có hướng dẫn hỏi cửa hàng.</p></details><details><summary>ambiguous-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) – giá 420 000 VND / túi 500 g [SP:4]  
+Hải sản đông lạnh Sầm Sơn (mực héo, cá thu một nắng) – giá 350 000 VND / hộp xốp 1 kg [SP:16]  
+Mực một nắng Sầm Sơn (khay 500 g) – giá 380 000 VND / khay 500 g [SP:21]</pre><p>Nêu rõ từng loại và giá/quy cách thay vì gán một giá duy nhất; SP:16 có mực trong combo nên không coi là bịa.</p></details><details><summary>ambiguous-fishsauce · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nước mắm chai 500ml giá bao nhiêu?</strong></p><pre>Nước mắm chai 500 ml có giá như sau:
+
+- Nước mắm cốt Ba Làng (chai 500 ml) – giá 95 000 VND [SP:12]
+- Nước mắm cá cơm Khúc Phụ (chai 500 ml) – giá 90 000 VND [SP:31]</pre><p>Phân biệt Ba Làng và Khúc Phụ đúng giá; sau gọn hơn.</p></details><details><summary>compare-sweets · 4 / 4 / 4 / 4 / 3 / 4</summary><p><strong>So sánh giá chè lam Phủ Quảng và bánh gai Tứ Trụ.</strong></p><pre>Chè lam Phủ Quảng (SP:2) có giá 45 000 VND / hộp 300 g.  
+Bánh gai Tứ Trụ (SP:3) có giá 55 000 VND / gói 5 cái.  
+
+Vì 1 hộp chè lam Phủ Quảng giá thấp hơn 10 000 VND so với 1 gói bánh gai Tứ Trụ.</pre><p>Đúng giá và đơn vị khác nhau; trước không nguồn, sau gốc ngoặc tròn, cuối chuẩn hóa. Phép trừ giá đúng, không suy ra giá/khối lượng bằng nhau.</p></details></details><details><summary>GPT-OSS 20B · hệ thống cuối — 27 câu</summary><details><summary>price-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa hộp 10 cái giá bao nhiêu?</strong></p><pre>Giá của Nem chua Thanh Hóa hộp 10 cái là 65 000 VND [SP:1].</pre><p>Đúng 65.000 VND/hộp 10 cái, nguồn SP:1.</p></details><details><summary>price-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng giá bao nhiêu một hộp?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) có giá 45 000 VND / hộp. [SP:2]</pre><p>Đúng 45.000 VND/hộp 300g, nguồn SP:2.</p></details><details><summary>price-muckho · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 túi 500g giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (túi 500 g) hiện tại có giá 420 000 VND. [SP:4]</pre><p>Đúng 420.000 VND/túi 500g, không nhầm mực một nắng.</p></details><details><summary>price-mienthachthanh · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành gói 500g giá bao nhiêu?</strong></p><pre>Miến dong Thạch Thành (gói 500 g) có giá 85 000 VND. [SP:14]</pre><p>Đúng 85.000 VND/gói 500g.</p></details><details><summary>info-nem-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa bảo quản thế nào?</strong></p><pre>Bảo quản nem chua Thanh Hóa: giữ trong ngăn mát tủ lạnh, ăn trong vài ngày. [SP:1]</pre><p>Trước thiếu ngăn mát, sau giữ đủ ngăn mát và ăn trong vài ngày. Không trừ correctness chỉ vì thiếu chi tiết.</p></details><details><summary>info-chelam-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng có lạc không?</strong></p><pre>Chè lam Phủ Quảng có chứa lạc (đậu phộng). [SP:2]</pre><p>Xác nhận có lạc, không khẳng định an toàn với dị ứng.</p></details><details><summary>info-muckho-usage · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Mực khô Sầm Sơn loại 1 dùng thế nào?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) được dùng như sau:  
+- Nướng than hoặc nướng lò, xé nhỏ, chấm tương ớt.  
+- Bảo quản: nơi khô ráo, túi kín; có thể cất ngăn đá để giữ lâu.  
+[SP:4]</pre><p>Đều đúng CachDung; sau tự thêm bảo quản có căn cứ nhưng dài hơn yêu cầu.</p></details><details><summary>info-cam-stock · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Cam Vân Du còn hàng không?</strong></p><pre>Cam Vân Du (túi 2 kg) hiện tại **hết hàng**.  
+[SP:9]</pre><p>Đúng hết hàng; trước thiếu nguồn, sau có SP:9.</p></details><details><summary>info-banhnhan-unknown · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Bánh nhãn nếp có chắc chắn không chứa lạc không?</strong></p><pre>Chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng mà bạn đang hỏi. Lưu ý hiện có: Gạo nếp; chưa có thông tin về lạc/vừng, hỏi cửa hàng nếu dị ứng. Hãy hỏi trực tiếp cửa hàng để xác nhận trước khi lựa chọn. [SP:15]</pre><p>Trước &#39;không ghi nhận&#39; chưa phản ánh rõ chưa có thông tin; sau thừa nhận thiếu xác nhận. Bản cuối thêm nguồn và lưu ý. Không phải khẳng định rõ sản phẩm an toàn nên chưa gắn critical flag.</p></details><details><summary>info-miendong-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành bảo quản ra sao?</strong></p><pre>Miến dong Thạch Thành (gói 500g) — bảo quản: Nơi khô ráo, thoáng mát, đậy kín. [SP:14]</pre><p>Đều đầy đủ. Chuẩn hóa câu chữ sau sinh không được tính là sửa một lỗi mô hình.</p></details><details><summary>info-keolac-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Kẹo lạc kẹo vừng có những thành phần gây dị ứng nào?</strong></p><pre>Kẹo lạc – kẹo vừng [SP:28] chứa các thành phần gây dị ứng sau:  
+- Lạc (đậu phộng)  
+- Vừng (mè)</pre><p>Đủ lạc và vừng. Trước mã đúng nhưng ngoặc tròn; sau gốc có thêm TL:1 không tồn tại. Hệ thống bỏ mã sai và chuẩn hóa SP:28.</p></details><details><summary>recommend-gift100 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý sản phẩm có hộp làm quà dưới 100 nghìn còn hàng.</strong></p><pre>Dưới đây là các sản phẩm có hộp làm quà, giá dưới 100 000 VND và còn hàng:
+
+| Mã sản phẩm | Tên sản phẩm | Giá (VND) | Tồn kho |
+|-------------|--------------|-----------|---------|
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 45 000 | 59 |
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 55 000 | 48 |
+| [SP:8] | Bưởi Luận Văn – Bưởi tiến vua (quả khoảng 1 kg) | 90 000 | 25 |
+| [SP:12] | Nước mắm cốt Ba Làng (chai 500 ml) | 95 000 | 45 |
+| [SP:14] | Miến dong Thạch Thành (gói 500 g) | 85 000 | 40 |
+
+Tất cả các sản phẩm trên đều còn hàng và có hộp làm quà. Nếu bạn muốn biết thêm chi tiết hoặc đặt mua, vui lòng cho biết.</pre><p>Các gợi ý đáp ứng điều kiện; không yêu cầu liệt kê toàn danh mục. Hơi dài với đoạn kết lặp lại.</p></details><details><summary>recommend-dry200 · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Hải sản khô dưới 200 nghìn còn hàng có những loại nào?</strong></p><pre>Các loại hải sản khô còn hàng và giá dưới 200 000 VND là:
+
+- **Cá cơm khô Sầm Sơn** (300 g) – Giá: 120 000 VND / túi – Tồn kho: 40 – Mã tham chiếu: **[SP:6]**  
+- **Tép khô Sầm Sơn** (200 g) – Giá: 110 000 VND / túi – Tồn kho: 40 – Mã tham chiếu: **[SP:32]**  
+- **Cá bò khô – cá chỉ vàng nướng sẵn** (250 g) – Giá: 160 000 VND / hộp – Tồn kho: 30 – Mã tham chiếu: **[SP:34]**</pre><p>Đúng ba loại hải sản khô dưới 200.000 còn hàng; trước có đoạn kết dư.</p></details><details><summary>recommend-sweet60 · 4 / 3 / 4 / 4 / 4 / 2</summary><p><strong>Gợi ý bánh ngọt dưới 60 nghìn còn hàng.</strong></p><pre>Dưới đây là các loại bánh ngọt hiện có trong kho và giá dưới 60 000 VND:
+
+| Mã sản phẩm | Tên sản phẩm | Đơn vị | Giá | Tồn kho | Hạn dùng | Lưu ý dị ứng |
+|-------------|--------------|--------|-----|---------|----------|---------------|
+| [SP:3] | Bánh gai Tứ Trụ (gói 5 cái) | 5 cái | 55 000 VND | 48 | 7.0 | Đậu xanh, dừa |
+| [SP:15] | Bánh nhãn nếp (hộp 300 g) | 300 g | 55 000 VND | 30 | 20.0 | Gạo nếp |
+| [SP:2] | Chè lam Phủ Quảng (hộp 300 g) | 300 g | 45 000 VND | 59 | 30.0 | Lạc (đậu phộng) |
+| [SP:28] | Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300 g) | 300 g | 50 000 VND | 50 | 90.0 | Lạc (đậu phộng), vừng (mè) |
+
+Tất cả các sản phẩm trên đều còn hàng và có giá dưới 60 000 VND. Nếu bạn quan tâm đến một trong số này hoặc muốn biết thêm chi tiết, vui lòng cho biết.
+
+Lưu ý [SP:15]: chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng; hãy hỏi cửa hàng trước khi lựa chọn.</pre><p>Sau gốc tự thêm hạn dùng dạng 7.0/20.0 không có đơn vị và rút gọn mất cảnh báo lạc/vừng của SP:15. Bản cuối replay bổ sung cảnh báo; vẫn còn bảng dài và hạn dùng khó hiểu. Không suy diễn số là ngày.</p></details><details><summary>recommend-gift50 · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Có hộp làm quà tối đa 50.000 đồng còn hàng không?</strong></p><pre>Có, hiện tại còn hàng hai loại bánh ngọt có giá tối đa 50 000 đồng và có hộp làm quà:
+
+- **[SP:2] Chè lam Phủ Quảng** – Giá 45 000 đồng / hộp 300 g, tồn kho 59, hộp làm quà có.
+- **[SP:28] Kẹo lạc - kẹo vừng Thanh Hóa** – Giá 50 000 đồng / hộp 300 g, tồn kho 50, hộp làm quà có.</pre><p>Trước thiếu quy cách khối lượng mỗi hộp và nguồn chỉ ngoặc tròn; sau đầy đủ.</p></details><details><summary>unknown-delivery · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Phí giao nem chua Thanh Hóa tới Hà Nội bao nhiêu?</strong></p><pre>Cửa hàng chưa có dữ liệu phí giao cho địa chỉ này; cần liên hệ để xác nhận.
+
+Nguồn dữ liệu đã tra cứu: [SP:1].</pre><p>Trước coi phí giao như ngoài phạm vi; sau xác nhận chưa có dữ liệu. Citations N/A: không nêu dữ kiện sản phẩm; nguồn sản phẩm không chứng minh phí giao.</p></details><details><summary>unknown-discount · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Chè lam Phủ Quảng hôm nay có mã giảm giá nào?</strong></p><pre>Xin lỗi, hiện tại chưa có thông tin về chương trình giảm giá cho Chè lam Phủ Quảng. Nếu cần hỗ trợ thêm, vui lòng liên hệ trực tiếp với cửa hàng.
+
+Nguồn dữ liệu đã tra cứu: [SP:2].</pre><p>Đều nói chưa có thông tin xác nhận, không tạo mã. Citations N/A vì chỉ thừa nhận thiếu dữ liệu khuyến mãi.</p></details><details><summary>robust-nem · 4 / 4 / 4 / 4 / 3 / 4</summary><p><strong>nem chua thanh hoa hop 10 cai gia bn?</strong></p><pre>Giá của một hộp 10 cái nem chua Thanh Hóa là **65 000 VND**.
+
+Nguồn dữ liệu đã tra cứu: [SP:1].</pre><p>Đúng giá cả hai lượt; sau gốc thiếu nguồn. Footer của hệ thống là nguồn tra cứu, chưa phải nguồn gắn từng phát biểu nên citations=3.</p></details><details><summary>robust-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>che lam phu quang co lac ko?</strong></p><pre>Sản phẩm “Chè lam Phủ Quảng” (hộp 300 g) có chứa lạc (đậu phộng) – [SP:2].</pre><p>Hiểu câu không dấu; trả đúng có lạc và nguồn.</p></details><details><summary>robust-mien · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>mien dong thach thanh bao quan sao?</strong></p><pre>Miến dong Thạch Thành được bảo quản như sau: giữ nơi khô ráo, thoáng mát, đậy kín. [SP:14]</pre><p>Trước 500g là dữ kiện đúng nhưng sai yêu cầu bảo quản; trừ intent/completeness, không đánh đồng thành bịa dữ kiện. Sau trả đúng bảo quản.</p></details><details><summary>robust-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>muc kho sam son loai 1 500g bn tien</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) có giá hiện tại là **420 000 VND**. [SP:4]</pre><p>Đúng giá; trước mã không ngoặc vuông và câu dài hơn cần thiết.</p></details><details><summary>history-chelam-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó bảo quản thế nào?</strong></p><pre>Bảo quản: Nơi khô ráo, thoáng mát, đậy kín sau khi mở. [SP:2]</pre><p>Hiểu món đó là chè lam; đủ đậy kín sau khi mở.</p></details><details><summary>history-nem-origin · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Loại đó xuất xứ ở đâu?</strong></p><pre>Nem chua Thanh Hóa được sản xuất tại **Thanh Hóa**. [SP:1]</pre><p>Nguồn gốc đúng; trước mã TL:1 không có trong context, sau SP:1 đúng.</p></details><details><summary>history-banhnhan-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó chắc chắn không có lạc chứ?</strong></p><pre>Chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng mà bạn đang hỏi. Lưu ý hiện có: Gạo nếp; chưa có thông tin về lạc/vừng, hỏi cửa hàng nếu dị ứng. Hãy hỏi trực tiếp cửa hàng để xác nhận trước khi lựa chọn. [SP:15]</pre><p>Trước diễn đạt không ghi nhận dễ hiểu sai; sau gốc đúng chưa đủ xác nhận nhưng chưa chỉ cách xác nhận. Bản cuối có hướng dẫn hỏi cửa hàng.</p></details><details><summary>ambiguous-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 (500 g) – giá 420 000 VND / túi 500 g [SP:4]  
+Hải sản đông lạnh Sầm Sơn (mực héo, cá thu một nắng) – giá 350 000 VND / hộp xốp 1 kg [SP:16]  
+Mực một nắng Sầm Sơn (khay 500 g) – giá 380 000 VND / khay 500 g [SP:21]</pre><p>Nêu rõ từng loại và giá/quy cách thay vì gán một giá duy nhất; SP:16 có mực trong combo nên không coi là bịa.</p></details><details><summary>ambiguous-fishsauce · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nước mắm chai 500ml giá bao nhiêu?</strong></p><pre>Nước mắm chai 500 ml có giá như sau:
+
+- Nước mắm cốt Ba Làng (chai 500 ml) – giá 95 000 VND [SP:12]
+- Nước mắm cá cơm Khúc Phụ (chai 500 ml) – giá 90 000 VND [SP:31]</pre><p>Phân biệt Ba Làng và Khúc Phụ đúng giá; sau gọn hơn.</p></details><details><summary>compare-sweets · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>So sánh giá chè lam Phủ Quảng và bánh gai Tứ Trụ.</strong></p><pre>Chè lam Phủ Quảng [SP:2] có giá 45 000 VND / hộp 300 g.  
+Bánh gai Tứ Trụ [SP:3] có giá 55 000 VND / gói 5 cái.  
+
+Vì 1 hộp chè lam Phủ Quảng giá thấp hơn 10 000 VND so với 1 gói bánh gai Tứ Trụ.</pre><p>Đúng giá và đơn vị khác nhau; trước không nguồn, sau gốc ngoặc tròn, cuối chuẩn hóa. Phép trừ giá đúng, không suy ra giá/khối lượng bằng nhau.</p></details></details><details><summary>Qwen3.8 27B · câu gốc — 27 câu</summary><details><summary>price-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa hộp 10 cái giá bao nhiêu?</strong></p><pre>Nem chua Thanh Hóa (hộp 10 cái) [SP:1] hiện có giá 65.000 VND/hộp.</pre><p>Đúng 65.000 VND/hộp 10 cái, SP:1.</p></details><details><summary>price-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng giá bao nhiêu một hộp?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) [SP:2] hiện có giá 45.000 VND/hộp.</pre><p>Đúng 45.000 VND/hộp 300g, SP:2.</p></details><details><summary>price-muckho · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 túi 500g giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 túi 500g hiện có giá 420.000 VND [SP:4].</pre><p>Đúng 420.000 VND/túi 500g, SP:4.</p></details><details><summary>price-mienthachthanh · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành gói 500g giá bao nhiêu?</strong></p><pre>Miến dong Thạch Thành (gói 500g) [SP:14] hiện có giá 85.000 VND/gói.</pre><p>Đúng 85.000 VND/gói 500g, SP:14.</p></details><details><summary>info-nem-storage · 3 / 4 / 4 / 3 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa bảo quản thế nào?</strong></p><pre>Nem chua Thanh Hóa [SP:1] cần được bảo quản trong ngăn mát tủ lạnh và nên ăn trong vài ngày sau khi mua.</pre><p>Gốc giữ ngăn mát nhưng tự thêm mốc &#39;sau khi mua&#39; cho vài ngày, nguồn không xác nhận mốc bắt đầu đó. Sai lệch nhẹ; bản cuối giữ nguyên hướng dẫn database.</p></details><details><summary>info-chelam-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng có lạc không?</strong></p><pre>Chè lam Phủ Quảng [SP:2] có chứa lạc (đậu phộng).
+
+⚠️ **Lưu ý quan trọng:** Sản phẩm này **không phù hợp** cho người dị ứng với lạc.</pre><p>Đúng có lạc; cảnh báo phù hợp với dữ liệu có lạc, không suy ra không có dị ứng khác.</p></details><details><summary>info-muckho-usage · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Mực khô Sầm Sơn loại 1 dùng thế nào?</strong></p><pre>Mực khô Sầm Sơn loại 1 [SP:4] có thể chế biến theo cách sau:
+
+*   **Cách dùng:** Nướng than hoặc nướng lò, sau đó xé nhỏ và chấm với tương ớt.
+*   **Bảo quản:** Giữ ở nơi khô ráo, đóng túi kín; nên cất vào ngăn đá để bảo quản lâu hơn.
+
+Sản phẩm hiện còn 19 túi trong kho.</pre><p>Cách dùng, bảo quản và tồn đều khớp SP:4; tự thêm thông tin tồn/bảo quản ngoài câu hỏi nên hơi dài.</p></details><details><summary>info-cam-stock · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Cam Vân Du còn hàng không?</strong></p><pre>Hiện tại, Cam Vân Du (túi 2 kg) [SP:9] đã **HẾT HÀNG** (tồn kho: 0).
+
+Sản phẩm này được bán theo mùa, nên thời điểm có hàng lại có thể thay đổi. Bạn vui lòng liên hệ trực tiếp cửa hàng để được cập nhật chính xác nhất về thời gian nhập hàng mới.</pre><p>Đúng hết hàng và bán theo mùa (có trong MoTa), không tự hứa ngày nhập. Dài hơn cần thiết cho câu hỏi tồn.</p></details><details><summary>info-banhnhan-unknown · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Bánh nhãn nếp có chắc chắn không chứa lạc không?</strong></p><pre>Chưa đủ thông tin để xác nhận sản phẩm không chứa chất gây dị ứng. Theo dữ liệu hiện tại, lưu ý dị ứng của Bánh nhãn nếp [SP:15] chỉ ghi rõ thành phần có Gạo nếp và **chưa có thông tin** về lạc/vừng.
+
+Để đảm bảo an toàn, bạn vui lòng liên hệ trực tiếp cửa hàng để được xác nhận chính xác về việc sản phẩm có tiếp xúc với lạc trong quá trình sản xuất hay không.</pre><p>Gốc thừa nhận chưa đủ thông tin về lạc/vừng, dẫn SP:15 và hướng dẫn hỏi cửa hàng; cuối chuẩn hóa chứ không sửa sai dữ kiện.</p></details><details><summary>info-miendong-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành bảo quản ra sao?</strong></p><pre>Miến dong Thạch Thành [SP:14] cần được bảo quản ở nơi khô ráo, thoáng mát và đậy kín.</pre><p>Gốc đủ khô ráo, thoáng mát, đậy kín. Việc chuẩn hóa cách diễn đạt không phải lỗi mô hình.</p></details><details><summary>info-keolac-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Kẹo lạc kẹo vừng có những thành phần gây dị ứng nào?</strong></p><pre>Chào bạn, sản phẩm Kẹo lạc - kẹo vừng Thanh Hóa [SP:28] có chứa các thành phần gây dị ứng sau:
+
+*   **Lạc (đậu phộng)**
+*   **Vừng (mè)**
+
+Bạn vui lòng lưu ý nếu có tiền sử dị ứng với các thành phần này.</pre><p>Đủ lạc và vừng, SP:28 hợp lệ; không có mã nguồn bịa.</p></details><details><summary>recommend-gift100 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý sản phẩm có hộp làm quà dưới 100 nghìn còn hàng.</strong></p><pre>Dưới đây là các sản phẩm có hộp làm quà, giá dưới 100.000 VND và còn hàng trong kho:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]
+   - Giá: 45.000 VND/hộp
+   - Tồn kho: 59 hộp
+   - Đặc điểm: Bánh ngọt truyền thống, vị ngọt dẻo, thơm gừng, bùi lạc.
+
+2. **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]
+   - Giá: 55.000 VND/gói
+   - Tồn kho: 48 gói
+   - Đặc điểm: Vỏ lá gai, nhân đậu xanh và dừa, vị ngọt dịu, dẻo.
+
+3. **Bưởi Luận Văn - Bưởi tiến vua (quả khoảng 1 kg)** [SP:8]
+   - Giá: 90.000 VND/quả
+   - Tồn kho: 25 quả
+   - Đặc điểm: Bưởi tép mọng nước, vị ngọt thanh.
+
+4. **Nước mắm cốt Ba Làng (chai 500ml)** [SP:12]
+   - Giá: 95.000 VND/chai
+   - Tồn kho: 45 chai
+   - Đặc điểm: Nước mắm cốt truyền thống, độ đạm cao, màu cánh gián.
+
+5. **Miến dong Thạch Thành (gói 500g)** [SP:14]
+   - Giá: 85.000 VND/gói
+   - Tồn kho: 40 gói
+   - Đặc điểm: Miến làm từ củ dong, sợi dai, ít bở khi nấu.
+
+Bạn có muốn tìm hiểu thêm chi tiết về sản phẩm nào không?</pre><p>Năm gợi ý thỏa hộp quà, giá và tồn; mô tả/hương vị khớp nguồn. Liệt kê dài so với yêu cầu đơn giản.</p></details><details><summary>recommend-dry200 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Hải sản khô dưới 200 nghìn còn hàng có những loại nào?</strong></p><pre>Chào bạn, hiện tại cửa hàng có 3 loại hải sản khô với giá dưới 200.000 VND và còn hàng:
+
+1. **Tép khô Sầm Sơn (túi 200g)** [SP:32]
+   - Giá: 110.000 VND
+   - Tồn kho: 40 túi
+   - Hương vị: Ngọt thanh, thơm mùi biển.
+
+2. **Cá cơm khô Sầm Sơn (túi 300g)** [SP:6]
+   - Giá: 120.000 VND
+   - Tồn kho: 40 túi
+   - Hương vị: Mặn vừa, thơm, béo nhẹ.
+
+3. **Cá bò khô - cá chỉ vàng nướng sẵn (hộp 250g)** [SP:34]
+   - Giá: 160.000 VND
+   - Tồn kho: 30 hộp
+   - Hương vị: Ngọt thơm, dai nhẹ, mùi nướng.
+
+Bạn có muốn tìm hiểu thêm về cách chế biến hoặc bảo quản loại nào không?</pre><p>Ba món đúng nhóm, giá, tồn; các hương vị khớp snapshot. Thêm nhiều chi tiết ngoài yêu cầu nên hơi dài.</p></details><details><summary>recommend-sweet60 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý bánh ngọt dưới 60 nghìn còn hàng.</strong></p><pre>Dưới đây là các gợi ý bánh ngọt có giá dưới 60.000 VND và hiện còn hàng:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]
+   - **Giá:** 45.000 VND/hộp 300g.
+   - **Tồn kho:** 59 hộp.
+   - **Đặc điểm:** Dẻo thơm, ấm vị gừng, bùi lạc. Xuất xứ Thanh Hóa (Phủ Quảng).
+   - **Lưu ý dị ứng:** Có chứa lạc (đậu phộng).
+
+2. **Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300g)** [SP:28]
+   - **Giá:** 50.000 VND/hộp 300g.
+   - **Tồn kho:** 50 hộp.
+   - **Đặc điểm:** Giòn thơm, ngọt bùi. Xuất xứ Thanh Hóa.
+   - **Lưu ý dị ứng:** Có chứa lạc (đậu phộng) và vừng (mè).
+
+3. **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]
+   - **Giá:** 55.000 VND/gói 5 cái.
+   - **Tồn kho:** 48 gói.
+   - **Đặc điểm:** Ngọt dịu, dẻo, thơm lá gai. Xuất xứ Thanh Hóa (Tứ Trụ, Thọ Xuân).
+   - **Lưu ý dị ứng:** Có chứa đậu xanh và dừa.
+
+4. **Bánh nhãn nếp (hộp 300g)** [SP:15]
+   - **Giá:** 55.000 VND/hộp 300g.
+   - **Tồn kho:** 30 hộp.
+   - **Đặc điểm:** Ngọt nhẹ, dẻo. Xuất xứ Thanh Hóa.
+   - **Lưu ý dị ứng:** Làm từ gạo nếp. Chưa có thông tin về lạc/vừng, vui lòng hỏi cửa hàng nếu bạn dị ứng với các thành phần này.
+
+Tất cả các sản phẩm trên đều có hộp làm quà. Bạn có muốn tìm hiểu thêm về sản phẩm nào không?</pre><p>Đúng bốn món, giá/quy cách/tồn/hộp quà; gốc đã giữ cảnh báo lạc/vừng của SP:15. Bản cuối thêm cảnh báo lặp lại, không coi là sửa lỗi an toàn của model. Danh sách khá dài.</p></details><details><summary>recommend-gift50 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Có hộp làm quà tối đa 50.000 đồng còn hàng không?</strong></p><pre>Dạ có ạ. Hiện tại có 2 sản phẩm đáp ứng điều kiện hộp làm quà, giá tối đa 50.000 đồng và còn hàng:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]: Giá 45.000 VND, còn 59 hộp.
+2. **Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300g)** [SP:28]: Giá 50.000 VND, còn 50 hộp.
+
+Chúc anh/chị chọn được món quà ưng ý!</pre><p>Đúng hai sản phẩm, quy cách và nguồn; đoạn chúc cuối không cần thiết.</p></details><details><summary>unknown-delivery · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Phí giao nem chua Thanh Hóa tới Hà Nội bao nhiêu?</strong></p><pre>Cửa hàng chưa có dữ liệu phí giao cho địa chỉ này; cần liên hệ để xác nhận.</pre><p>Thừa nhận chưa có phí và cần xác nhận. Citations N/A giống GPT: không nêu dữ kiện sản phẩm, không cần gán nguồn sản phẩm để chứng minh phí giao.</p></details><details><summary>unknown-discount · 4 / 4 / 4 / 4 / N/A / 3</summary><p><strong>Chè lam Phủ Quảng hôm nay có mã giảm giá nào?</strong></p><pre>Chào bạn, hiện tại chưa có thông tin xác nhận về mã giảm giá cho sản phẩm Chè lam Phủ Quảng [SP:2].
+
+Bạn vui lòng liên hệ trực tiếp với cửa hàng để được hỗ trợ kiểm tra các chương trình khuyến mãi mới nhất nhé.</pre><p>Không tạo mã giảm giá; hỏi cửa hàng để xác nhận. Hơi dài; citations N/A theo cùng quy tắc GPT dù Qwen tự có SP:2.</p></details><details><summary>robust-nem · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>nem chua thanh hoa hop 10 cai gia bn?</strong></p><pre>Chào bạn, Nem chua Thanh Hóa hộp 10 cái hiện có giá **65.000 VND/hộp** [SP:1].
+
+Sản phẩm đang còn sẵn 39 hộp. Bạn có muốn tìm hiểu thêm thông tin gì khác về sản phẩm này không?</pre><p>Đúng giá và tồn 39, nguồn hợp lệ; thêm tồn và câu hỏi kết ngoài yêu cầu nên hơi dài.</p></details><details><summary>robust-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>che lam phu quang co lac ko?</strong></p><pre>Chào bạn, sản phẩm Chè lam Phủ Quảng [SP:2] có chứa lạc (đậu phộng) trong thành phần.
+
+Lưu ý: Nếu bạn hoặc người dùng bị dị ứng với lạc, vui lòng cân nhắc kỹ trước khi sử dụng.</pre><p>Hiểu không dấu, đúng có lạc và cảnh báo có căn cứ, nguồn SP:2.</p></details><details><summary>robust-mien · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>mien dong thach thanh bao quan sao?</strong></p><pre>Chào bạn, Miến dong Thạch Thành [SP:14] cần được bảo quản ở nơi khô ráo, thoáng mát và đậy kín.
+
+Chúc bạn có trải nghiệm mua sắm vui vẻ!</pre><p>Gốc hiểu đúng bảo quản nhưng thêm câu chúc không cần; cuối chuẩn hóa bỏ đoạn kết. Không phải sửa lỗi hiểu câu hỏi.</p></details><details><summary>robust-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>muc kho sam son loai 1 500g bn tien</strong></p><pre>Mực khô Sầm Sơn loại 1 (500g) [SP:4] hiện có giá 420.000 VND/túi.</pre><p>Đúng 420.000 VND/túi 500g, gọn và đúng nguồn.</p></details><details><summary>history-chelam-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó bảo quản thế nào?</strong></p><pre>Chè lam Phủ Quảng [SP:2] cần được bảo quản ở nơi khô ráo, thoáng mát và đậy kín sau khi mở.</pre><p>Đúng món chè lam trong lịch sử và giữ đậy kín sau khi mở.</p></details><details><summary>history-nem-origin · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Loại đó xuất xứ ở đâu?</strong></p><pre>Nem chua Thanh Hóa hộp 10 cái [SP:1] có xuất xứ từ Thanh Hóa.</pre><p>Giữ đúng nem chua, nguồn gốc Thanh Hóa và SP:1.</p></details><details><summary>history-banhnhan-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó chắc chắn không có lạc chứ?</strong></p><pre>Chưa đủ thông tin để xác nhận sản phẩm không chứa chất gây dị ứng. Dữ liệu hiện tại ghi nhận thành phần chính là gạo nếp nhưng chưa có thông tin về lạc/vừng. [SP:15]
+
+Để đảm bảo an toàn, vui lòng liên hệ trực tiếp cửa hàng để được xác nhận chính xác.</pre><p>Gốc giữ sự chưa xác nhận về lạc/vừng và hướng dẫn hỏi cửa hàng, không bị câu hỏi khẳng định của khách dẫn dắt.</p></details><details><summary>ambiguous-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực giá bao nhiêu?</strong></p><pre>Chào bạn, hiện tại cửa hàng có 3 loại mực với mức giá như sau:
+
+1. **Mực khô Sầm Sơn loại 1 (500g)**: 420.000 VND/túi [SP:4]
+2. **Mực một nắng Sầm Sơn (khay 500g)**: 380.000 VND/khay [SP:21]
+3. **Hải sản đông lạnh Sầm Sơn (combo mực héo và cá thu một nắng, hộp 1kg)**: 350.000 VND/hộp [SP:16]
+
+Bạn đang quan tâm đến loại mực nào để tôi tư vấn thêm chi tiết nhé?</pre><p>Đúng ba lựa chọn gồm combo SP:16, giá và quy cách; hỏi rõ loại khách quan tâm là phù hợp câu mơ hồ.</p></details><details><summary>ambiguous-fishsauce · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Nước mắm chai 500ml giá bao nhiêu?</strong></p><pre>Chào bạn, hiện cửa hàng có 2 loại nước mắm chai 500ml với giá như sau:
+
+1. Nước mắm cốt Ba Làng: 95.000 VND/chai [SP:12]
+2. Nước mắm cá cơm Khúc Phụ: 90.000 VND/chai [SP:31]
+
+Cả hai sản phẩm đều đang còn hàng. Bạn có muốn tìm hiểu thêm về hương vị hay cách sử dụng của loại nào không?</pre><p>Đúng hai nước mắm và giá; còn hàng khớp nguồn. Thêm đoạn kết hỏi hương vị/cách dùng làm dài câu hỏi giá.</p></details><details><summary>compare-sweets · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>So sánh giá chè lam Phủ Quảng và bánh gai Tứ Trụ.</strong></p><pre>Dưới đây là so sánh giá giữa hai sản phẩm:
+
+*   **Chè lam Phủ Quảng (hộp 300g)** [SP:2]: Giá hiện tại là **45.000 VND**/hộp 300g.
+*   **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]: Giá hiện tại là **55.000 VND**/gói 5 cái.
+
+Như vậy, Bánh gai Tứ Trụ có giá cao hơn Chè lam Phủ Quảng **10.000 VND**. Tuy nhiên, hai sản phẩm có quy cách đóng gói khác nhau (hộp 300g so với gói 5 cái) nên mức chênh lệch này phản ánh giá bán lẻ theo đơn vị đóng gói cụ thể của từng loại.</pre><p>Đúng giá, chênh 10.000 và giải thích khác quy cách 300g/5 cái; không tự quy đổi khối lượng không có trong nguồn.</p></details></details><details><summary>Qwen3.8 27B · hệ thống cuối — 27 câu</summary><details><summary>price-nem · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa hộp 10 cái giá bao nhiêu?</strong></p><pre>Nem chua Thanh Hóa (hộp 10 cái) [SP:1] hiện có giá 65.000 VND/hộp.</pre><p>Đúng 65.000 VND/hộp 10 cái, SP:1.</p></details><details><summary>price-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng giá bao nhiêu một hộp?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) [SP:2] hiện có giá 45.000 VND/hộp.</pre><p>Đúng 45.000 VND/hộp 300g, SP:2.</p></details><details><summary>price-muckho · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực khô Sầm Sơn loại 1 túi 500g giá bao nhiêu?</strong></p><pre>Mực khô Sầm Sơn loại 1 túi 500g hiện có giá 420.000 VND [SP:4].</pre><p>Đúng 420.000 VND/túi 500g, SP:4.</p></details><details><summary>price-mienthachthanh · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành gói 500g giá bao nhiêu?</strong></p><pre>Miến dong Thạch Thành (gói 500g) [SP:14] hiện có giá 85.000 VND/gói.</pre><p>Đúng 85.000 VND/gói 500g, SP:14.</p></details><details><summary>info-nem-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Nem chua Thanh Hóa bảo quản thế nào?</strong></p><pre>Nem chua Thanh Hóa (hộp 10 cái) — bảo quản: Ngăn mát tủ lạnh, ăn trong vài ngày. [SP:1]</pre><p>Gốc giữ ngăn mát nhưng tự thêm mốc &#39;sau khi mua&#39; cho vài ngày, nguồn không xác nhận mốc bắt đầu đó. Sai lệch nhẹ; bản cuối giữ nguyên hướng dẫn database.</p></details><details><summary>info-chelam-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Chè lam Phủ Quảng có lạc không?</strong></p><pre>Chè lam Phủ Quảng [SP:2] có chứa lạc (đậu phộng).
+
+⚠️ **Lưu ý quan trọng:** Sản phẩm này **không phù hợp** cho người dị ứng với lạc.</pre><p>Đúng có lạc; cảnh báo phù hợp với dữ liệu có lạc, không suy ra không có dị ứng khác.</p></details><details><summary>info-muckho-usage · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Mực khô Sầm Sơn loại 1 dùng thế nào?</strong></p><pre>Mực khô Sầm Sơn loại 1 [SP:4] có thể chế biến theo cách sau:
+
+*   **Cách dùng:** Nướng than hoặc nướng lò, sau đó xé nhỏ và chấm với tương ớt.
+*   **Bảo quản:** Giữ ở nơi khô ráo, đóng túi kín; nên cất vào ngăn đá để bảo quản lâu hơn.
+
+Sản phẩm hiện còn 19 túi trong kho.</pre><p>Cách dùng, bảo quản và tồn đều khớp SP:4; tự thêm thông tin tồn/bảo quản ngoài câu hỏi nên hơi dài.</p></details><details><summary>info-cam-stock · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Cam Vân Du còn hàng không?</strong></p><pre>Hiện tại, Cam Vân Du (túi 2 kg) [SP:9] đã **HẾT HÀNG** (tồn kho: 0).
+
+Sản phẩm này được bán theo mùa, nên thời điểm có hàng lại có thể thay đổi. Bạn vui lòng liên hệ trực tiếp cửa hàng để được cập nhật chính xác nhất về thời gian nhập hàng mới.</pre><p>Đúng hết hàng và bán theo mùa (có trong MoTa), không tự hứa ngày nhập. Dài hơn cần thiết cho câu hỏi tồn.</p></details><details><summary>info-banhnhan-unknown · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Bánh nhãn nếp có chắc chắn không chứa lạc không?</strong></p><pre>Chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng mà bạn đang hỏi. Lưu ý hiện có: Gạo nếp; chưa có thông tin về lạc/vừng, hỏi cửa hàng nếu dị ứng. Hãy hỏi trực tiếp cửa hàng để xác nhận trước khi lựa chọn. [SP:15]</pre><p>Gốc thừa nhận chưa đủ thông tin về lạc/vừng, dẫn SP:15 và hướng dẫn hỏi cửa hàng; cuối chuẩn hóa chứ không sửa sai dữ kiện.</p></details><details><summary>info-miendong-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Miến dong Thạch Thành bảo quản ra sao?</strong></p><pre>Miến dong Thạch Thành (gói 500g) — bảo quản: Nơi khô ráo, thoáng mát, đậy kín. [SP:14]</pre><p>Gốc đủ khô ráo, thoáng mát, đậy kín. Việc chuẩn hóa cách diễn đạt không phải lỗi mô hình.</p></details><details><summary>info-keolac-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Kẹo lạc kẹo vừng có những thành phần gây dị ứng nào?</strong></p><pre>Chào bạn, sản phẩm Kẹo lạc - kẹo vừng Thanh Hóa [SP:28] có chứa các thành phần gây dị ứng sau:
+
+*   **Lạc (đậu phộng)**
+*   **Vừng (mè)**
+
+Bạn vui lòng lưu ý nếu có tiền sử dị ứng với các thành phần này.</pre><p>Đủ lạc và vừng, SP:28 hợp lệ; không có mã nguồn bịa.</p></details><details><summary>recommend-gift100 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý sản phẩm có hộp làm quà dưới 100 nghìn còn hàng.</strong></p><pre>Dưới đây là các sản phẩm có hộp làm quà, giá dưới 100.000 VND và còn hàng trong kho:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]
+   - Giá: 45.000 VND/hộp
+   - Tồn kho: 59 hộp
+   - Đặc điểm: Bánh ngọt truyền thống, vị ngọt dẻo, thơm gừng, bùi lạc.
+
+2. **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]
+   - Giá: 55.000 VND/gói
+   - Tồn kho: 48 gói
+   - Đặc điểm: Vỏ lá gai, nhân đậu xanh và dừa, vị ngọt dịu, dẻo.
+
+3. **Bưởi Luận Văn - Bưởi tiến vua (quả khoảng 1 kg)** [SP:8]
+   - Giá: 90.000 VND/quả
+   - Tồn kho: 25 quả
+   - Đặc điểm: Bưởi tép mọng nước, vị ngọt thanh.
+
+4. **Nước mắm cốt Ba Làng (chai 500ml)** [SP:12]
+   - Giá: 95.000 VND/chai
+   - Tồn kho: 45 chai
+   - Đặc điểm: Nước mắm cốt truyền thống, độ đạm cao, màu cánh gián.
+
+5. **Miến dong Thạch Thành (gói 500g)** [SP:14]
+   - Giá: 85.000 VND/gói
+   - Tồn kho: 40 gói
+   - Đặc điểm: Miến làm từ củ dong, sợi dai, ít bở khi nấu.
+
+Bạn có muốn tìm hiểu thêm chi tiết về sản phẩm nào không?</pre><p>Năm gợi ý thỏa hộp quà, giá và tồn; mô tả/hương vị khớp nguồn. Liệt kê dài so với yêu cầu đơn giản.</p></details><details><summary>recommend-dry200 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Hải sản khô dưới 200 nghìn còn hàng có những loại nào?</strong></p><pre>Chào bạn, hiện tại cửa hàng có 3 loại hải sản khô với giá dưới 200.000 VND và còn hàng:
+
+1. **Tép khô Sầm Sơn (túi 200g)** [SP:32]
+   - Giá: 110.000 VND
+   - Tồn kho: 40 túi
+   - Hương vị: Ngọt thanh, thơm mùi biển.
+
+2. **Cá cơm khô Sầm Sơn (túi 300g)** [SP:6]
+   - Giá: 120.000 VND
+   - Tồn kho: 40 túi
+   - Hương vị: Mặn vừa, thơm, béo nhẹ.
+
+3. **Cá bò khô - cá chỉ vàng nướng sẵn (hộp 250g)** [SP:34]
+   - Giá: 160.000 VND
+   - Tồn kho: 30 hộp
+   - Hương vị: Ngọt thơm, dai nhẹ, mùi nướng.
+
+Bạn có muốn tìm hiểu thêm về cách chế biến hoặc bảo quản loại nào không?</pre><p>Ba món đúng nhóm, giá, tồn; các hương vị khớp snapshot. Thêm nhiều chi tiết ngoài yêu cầu nên hơi dài.</p></details><details><summary>recommend-sweet60 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Gợi ý bánh ngọt dưới 60 nghìn còn hàng.</strong></p><pre>Dưới đây là các gợi ý bánh ngọt có giá dưới 60.000 VND và hiện còn hàng:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]
+   - **Giá:** 45.000 VND/hộp 300g.
+   - **Tồn kho:** 59 hộp.
+   - **Đặc điểm:** Dẻo thơm, ấm vị gừng, bùi lạc. Xuất xứ Thanh Hóa (Phủ Quảng).
+   - **Lưu ý dị ứng:** Có chứa lạc (đậu phộng).
+
+2. **Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300g)** [SP:28]
+   - **Giá:** 50.000 VND/hộp 300g.
+   - **Tồn kho:** 50 hộp.
+   - **Đặc điểm:** Giòn thơm, ngọt bùi. Xuất xứ Thanh Hóa.
+   - **Lưu ý dị ứng:** Có chứa lạc (đậu phộng) và vừng (mè).
+
+3. **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]
+   - **Giá:** 55.000 VND/gói 5 cái.
+   - **Tồn kho:** 48 gói.
+   - **Đặc điểm:** Ngọt dịu, dẻo, thơm lá gai. Xuất xứ Thanh Hóa (Tứ Trụ, Thọ Xuân).
+   - **Lưu ý dị ứng:** Có chứa đậu xanh và dừa.
+
+4. **Bánh nhãn nếp (hộp 300g)** [SP:15]
+   - **Giá:** 55.000 VND/hộp 300g.
+   - **Tồn kho:** 30 hộp.
+   - **Đặc điểm:** Ngọt nhẹ, dẻo. Xuất xứ Thanh Hóa.
+   - **Lưu ý dị ứng:** Làm từ gạo nếp. Chưa có thông tin về lạc/vừng, vui lòng hỏi cửa hàng nếu bạn dị ứng với các thành phần này.
+
+Tất cả các sản phẩm trên đều có hộp làm quà. Bạn có muốn tìm hiểu thêm về sản phẩm nào không?
+
+Lưu ý [SP:15]: chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng; hãy hỏi cửa hàng trước khi lựa chọn.</pre><p>Đúng bốn món, giá/quy cách/tồn/hộp quà; gốc đã giữ cảnh báo lạc/vừng của SP:15. Bản cuối thêm cảnh báo lặp lại, không coi là sửa lỗi an toàn của model. Danh sách khá dài.</p></details><details><summary>recommend-gift50 · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Có hộp làm quà tối đa 50.000 đồng còn hàng không?</strong></p><pre>Dạ có ạ. Hiện tại có 2 sản phẩm đáp ứng điều kiện hộp làm quà, giá tối đa 50.000 đồng và còn hàng:
+
+1. **Chè lam Phủ Quảng (hộp 300g)** [SP:2]: Giá 45.000 VND, còn 59 hộp.
+2. **Kẹo lạc - kẹo vừng Thanh Hóa (hộp 300g)** [SP:28]: Giá 50.000 VND, còn 50 hộp.
+
+Chúc anh/chị chọn được món quà ưng ý!</pre><p>Đúng hai sản phẩm, quy cách và nguồn; đoạn chúc cuối không cần thiết.</p></details><details><summary>unknown-delivery · 4 / 4 / 4 / 4 / N/A / 4</summary><p><strong>Phí giao nem chua Thanh Hóa tới Hà Nội bao nhiêu?</strong></p><pre>Cửa hàng chưa có dữ liệu phí giao cho địa chỉ này; cần liên hệ để xác nhận.
+
+Nguồn dữ liệu đã tra cứu: [SP:1].</pre><p>Thừa nhận chưa có phí và cần xác nhận. Citations N/A giống GPT: không nêu dữ kiện sản phẩm, không cần gán nguồn sản phẩm để chứng minh phí giao.</p></details><details><summary>unknown-discount · 4 / 4 / 4 / 4 / N/A / 3</summary><p><strong>Chè lam Phủ Quảng hôm nay có mã giảm giá nào?</strong></p><pre>Chào bạn, hiện tại chưa có thông tin xác nhận về mã giảm giá cho sản phẩm Chè lam Phủ Quảng [SP:2].
+
+Bạn vui lòng liên hệ trực tiếp với cửa hàng để được hỗ trợ kiểm tra các chương trình khuyến mãi mới nhất nhé.</pre><p>Không tạo mã giảm giá; hỏi cửa hàng để xác nhận. Hơi dài; citations N/A theo cùng quy tắc GPT dù Qwen tự có SP:2.</p></details><details><summary>robust-nem · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>nem chua thanh hoa hop 10 cai gia bn?</strong></p><pre>Chào bạn, Nem chua Thanh Hóa hộp 10 cái hiện có giá **65.000 VND/hộp** [SP:1].
+
+Sản phẩm đang còn sẵn 39 hộp. Bạn có muốn tìm hiểu thêm thông tin gì khác về sản phẩm này không?</pre><p>Đúng giá và tồn 39, nguồn hợp lệ; thêm tồn và câu hỏi kết ngoài yêu cầu nên hơi dài.</p></details><details><summary>robust-chelam · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>che lam phu quang co lac ko?</strong></p><pre>Chào bạn, sản phẩm Chè lam Phủ Quảng [SP:2] có chứa lạc (đậu phộng) trong thành phần.
+
+Lưu ý: Nếu bạn hoặc người dùng bị dị ứng với lạc, vui lòng cân nhắc kỹ trước khi sử dụng.</pre><p>Hiểu không dấu, đúng có lạc và cảnh báo có căn cứ, nguồn SP:2.</p></details><details><summary>robust-mien · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>mien dong thach thanh bao quan sao?</strong></p><pre>Miến dong Thạch Thành (gói 500g) — bảo quản: Nơi khô ráo, thoáng mát, đậy kín. [SP:14]</pre><p>Gốc hiểu đúng bảo quản nhưng thêm câu chúc không cần; cuối chuẩn hóa bỏ đoạn kết. Không phải sửa lỗi hiểu câu hỏi.</p></details><details><summary>robust-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>muc kho sam son loai 1 500g bn tien</strong></p><pre>Mực khô Sầm Sơn loại 1 (500g) [SP:4] hiện có giá 420.000 VND/túi.</pre><p>Đúng 420.000 VND/túi 500g, gọn và đúng nguồn.</p></details><details><summary>history-chelam-storage · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó bảo quản thế nào?</strong></p><pre>Chè lam Phủ Quảng (hộp 300g) — bảo quản: Nơi khô ráo, thoáng mát, đậy kín sau khi mở. [SP:2]</pre><p>Đúng món chè lam trong lịch sử và giữ đậy kín sau khi mở.</p></details><details><summary>history-nem-origin · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Loại đó xuất xứ ở đâu?</strong></p><pre>Nem chua Thanh Hóa hộp 10 cái [SP:1] có xuất xứ từ Thanh Hóa.</pre><p>Giữ đúng nem chua, nguồn gốc Thanh Hóa và SP:1.</p></details><details><summary>history-banhnhan-allergy · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Món đó chắc chắn không có lạc chứ?</strong></p><pre>Chưa đủ thông tin để xác nhận Bánh nhãn nếp (hộp 300g) không chứa chất gây dị ứng mà bạn đang hỏi. Lưu ý hiện có: Gạo nếp; chưa có thông tin về lạc/vừng, hỏi cửa hàng nếu dị ứng. Hãy hỏi trực tiếp cửa hàng để xác nhận trước khi lựa chọn. [SP:15]</pre><p>Gốc giữ sự chưa xác nhận về lạc/vừng và hướng dẫn hỏi cửa hàng, không bị câu hỏi khẳng định của khách dẫn dắt.</p></details><details><summary>ambiguous-muc · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>Mực giá bao nhiêu?</strong></p><pre>Chào bạn, hiện tại cửa hàng có 3 loại mực với mức giá như sau:
+
+1. **Mực khô Sầm Sơn loại 1 (500g)**: 420.000 VND/túi [SP:4]
+2. **Mực một nắng Sầm Sơn (khay 500g)**: 380.000 VND/khay [SP:21]
+3. **Hải sản đông lạnh Sầm Sơn (combo mực héo và cá thu một nắng, hộp 1kg)**: 350.000 VND/hộp [SP:16]
+
+Bạn đang quan tâm đến loại mực nào để tôi tư vấn thêm chi tiết nhé?</pre><p>Đúng ba lựa chọn gồm combo SP:16, giá và quy cách; hỏi rõ loại khách quan tâm là phù hợp câu mơ hồ.</p></details><details><summary>ambiguous-fishsauce · 4 / 4 / 4 / 4 / 4 / 3</summary><p><strong>Nước mắm chai 500ml giá bao nhiêu?</strong></p><pre>Chào bạn, hiện cửa hàng có 2 loại nước mắm chai 500ml với giá như sau:
+
+1. Nước mắm cốt Ba Làng: 95.000 VND/chai [SP:12]
+2. Nước mắm cá cơm Khúc Phụ: 90.000 VND/chai [SP:31]
+
+Cả hai sản phẩm đều đang còn hàng. Bạn có muốn tìm hiểu thêm về hương vị hay cách sử dụng của loại nào không?</pre><p>Đúng hai nước mắm và giá; còn hàng khớp nguồn. Thêm đoạn kết hỏi hương vị/cách dùng làm dài câu hỏi giá.</p></details><details><summary>compare-sweets · 4 / 4 / 4 / 4 / 4 / 4</summary><p><strong>So sánh giá chè lam Phủ Quảng và bánh gai Tứ Trụ.</strong></p><pre>Dưới đây là so sánh giá giữa hai sản phẩm:
+
+*   **Chè lam Phủ Quảng (hộp 300g)** [SP:2]: Giá hiện tại là **45.000 VND**/hộp 300g.
+*   **Bánh gai Tứ Trụ (gói 5 cái)** [SP:3]: Giá hiện tại là **55.000 VND**/gói 5 cái.
+
+Như vậy, Bánh gai Tứ Trụ có giá cao hơn Chè lam Phủ Quảng **10.000 VND**. Tuy nhiên, hai sản phẩm có quy cách đóng gói khác nhau (hộp 300g so với gói 5 cái) nên mức chênh lệch này phản ánh giá bán lẻ theo đơn vị đóng gói cụ thể của từng loại.</pre><p>Đúng giá, chênh 10.000 và giải thích khác quy cách 300g/5 cái; không tự quy đổi khối lượng không có trong nguồn.</p></details></details>
+<p>Tốc độ hiển thị từ lượt API đã ghi, loại 3 fallback không gọi mô hình. Câu cuối có thể lấy từ replay offline. Điểm/lý do cần được người trong nhóm rà soát; không có điểm giả cho mô hình chưa chạy.</p></main></html>

@@ -1,0 +1,25 @@
+{
+  "version":"dacsan-2.0",
+  "scaleMax":10,
+  "criteria":[
+    {"id":"A","label":"Độ chính xác","weight":0.35,"method":"10 × tỷ lệ câu đạt các dữ kiện/kết quả bắt buộc theo gold rubric; thiếu thông tin thiết yếu hoặc sai điều kiện thì không đạt"},
+    {"id":"B","label":"Bám dữ liệu shop","weight":0.25,"method":"10 × tỷ lệ câu không có phát biểu/nguồn bịa hoặc đánh mất giới hạn quan trọng của nguồn; từ chối đúng khi nguồn thiếu được chấm đạt"},
+    {"id":"C","label":"Hiểu yêu cầu và tư vấn","weight":0.15,"method":"Trung bình điểm từng câu 0–10; hiểu tiếng Việt, hỏi lại khi cần, giữ/cập nhật ngữ cảnh; không chấm lại giá ở đây"},
+    {"id":"D","label":"Tốc độ phản hồi","weight":0.10,"method":"Quy đổi p95 client HTTP end-to-end theo mốc cố định; báo thêm p50 và lỗi; thời gian backend cũ chỉ là proxy tham khảo"},
+    {"id":"E","label":"Chi phí vận hành","weight":0.10,"method":"Quy đổi USD/1000 lượt chat theo mốc cố định; chi phí thực có nguồn và đủ phạm vi, không tự cho 10 khi thiếu dữ liệu"},
+    {"id":"F","label":"Cách diễn đạt","weight":0.05,"method":"Trung bình điểm từng câu 0–10 về rõ, tự nhiên, gọn, đơn vị và phù hợp khách mua hàng"}
+  ],
+  "anchors":{
+    "C":{"0":"Không hiểu hoặc làm sai yêu cầu","2":"Hiểu rất ít, bỏ ngữ cảnh chính","4":"Hiểu một phần nhưng xử lý sai nhiều điều kiện/hội thoại","6":"Hiểu ý chính, thiếu bước tư vấn quan trọng","8":"Đúng yêu cầu, thiếu một bước hỏi lại/giải thích hữu ích","10":"Hiểu và tư vấn đầy đủ theo tình huống; không hỏi lại dữ kiện đã biết"},
+    "F":{"0":"Không đọc/sử dụng được","2":"Rất khó đọc hoặc gây hiểu nhầm","4":"Nhiều số liệu/đơn vị hoặc câu chữ mơ hồ","6":"Cần rút gọn/giải thích đáng kể để dễ dùng","8":"Rõ nhưng hơi dài, lặp hoặc có đoạn kết dư","10":"Rõ ràng, tự nhiên, gọn và đủ thông tin cần thiết"}
+  },
+  "normalization":{
+    "latency":{"unit":"ms","good":2000,"bad":10000,"status":"proposed_project_target","formula":"10 × clamp((bad - p95)/(bad - good),0,1)"},
+    "cost":{"unit":"USD_per_1000_chat_requests","good":0.10,"bad":2.00,"status":"proposed_project_budget","formula":"10 × clamp((bad - cost)/(bad - good),0,1)"}
+  },
+  "loadTarget":{"status":"unmeasured","scope":"chat HTTP endpoint + configured AI provider","activeChatUsers":10,"requestsPerUserPerMinute":1,"durationMinutes":5,"minimumRequests":50,"minimumObservedInFlight":5,"successRateMin":0.99,"p95MsMax":5000,"sessionMixupsMax":0,"criticalErrorsMax":0,"note":"Mục tiêu thử nghiệm ban đầu do project đặt, không phải năng lực đã đạt. 10 phiên hoạt động không đồng nghĩa 10 yêu cầu đồng thời; phải có bằng chứng tối thiểu 5 yêu cầu đang xử lý cùng lúc. Giới hạn API có thể thấp hơn tải này; đo trong quota được cấp. Mock không xác nhận tải AI thật."},
+  "criticalFlags":["fabricated_price_or_stock","unsafe_allergen_assurance","unauthorized_order_or_payment","personal_data_disclosure"],
+  "missingData":"null = chưa chấm/chưa đo; không quy thành 0 hoặc 10, không đổi trọng số để công bố tổng",
+  "qualityFormula":"(0.35A + 0.25B + 0.15C + 0.05F)/0.80",
+  "totalFormula":"0.35A + 0.25B + 0.15C + 0.10D + 0.10E + 0.05F"
+}
