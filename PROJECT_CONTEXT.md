@@ -143,6 +143,14 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 - Đã cập nhật AGENTS/README/hướng dẫn triển khai theo nhánh Dacsan và kiến trúc hiện tại; giữ main và repo của bạn người dùng nguyên vẹn. Bản README cũ UTF-16LE đã chuyển UTF-8 để chỉnh và đọc đúng bằng công cụ Git.
 - QA bản phát hành: PDF chính 28 trang, phụ lục CSDL 7 trang, kịch bản demo 3 trang; Word chính có mục lục native đã cập nhật. Kiểm tra đủ 7 chương, 14 bảng phụ lục, 13 hình trong Word chính, tiếng Việt và không có trang trắng; kết quả `TaiLieu/BaoCaoDoAn/KIEM_TRA_TAI_LIEU.json`. PDF xuất từ HTML, dàn trang khác Word; không khẳng định số trang hai bản trùng nhau. Đã xem contact sheet/PDF và ảnh đã che trước khi đưa vào Git.
 
+## Thay ảnh minh họa sản phẩm ngày 04/12
+
+- Người dùng yêu cầu tìm ảnh và thay danh mục trên web, nói không cần khôi phục ảnh cũ. Chỉ cập nhật ảnh, không có quyền xóa đơn/tài khoản hoặc reset DB.
+- Người dùng bổ sung **không tạo ảnh**, chấp nhận ảnh chụp web chưa rõ giấy phép. Đã dừng lượt tạo ảnh đang chạy; không dùng bất kỳ output AI nào trong bộ ảnh áp dụng. Bộ cuối là 47 ảnh chụp thực phẩm, giữ nguyên 3 mục đồ uống có cồn (ID 7,43,45).
+- Đã kiểm tra trực quan và mã hóa WebP (giữ nội dung, hướng EXIF), tổng khoảng 8 MB. File ảnh/download/preview và audit nằm trong `backups/product-images/` ignored; nguồn lựa chọn và công cụ nằm trong `tools/`, có hướng dẫn `README-catalog-images.md`.
+- Công khai attribution tại `frontend/image-credits.html` và `product-image-sources.json`, footer liên kết nguồn. Ảnh Commons ghi tác giả/giấy phép theo metadata; nguồn web khác ghi chưa xác minh giấy phép, không tự gắn CC. Ảnh chỉ minh họa loại món, không bảo đảm bao bì/địa phương trong ảnh giống sản phẩm.
+- Quy trình công cụ: prepare kiểm SHA/đủ 47 và tạo metadata; deploy attribution trước; apply kiểm đúng project, upload object tên theo hash và đọc public kiểm SHA; khóa/đối chiếu ảnh hiện có, chỉ sửa HinhAnh/NgayCapNhat trong transaction, kiểm các trường còn lại không đổi. Kết quả cập nhật thật xem `backups/product-images/apply-*/result.json` và ghi chú tiếp tục; không coi source Git là đã thay DB.
+
 ## Mốc commit trước bản ghi này
 
 | Commit | Công việc |
@@ -157,4 +165,4 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 
 ## Trạng thái tiếp tục
 
-Việc gần nhất là đổi/xóa nhánh theo yêu cầu và soạn bộ báo cáo đồ án trong `TaiLieu/BaoCaoDoAn`, demo web chính, không có bìa. Nhánh làm việc duy nhất cho thay đổi tiếp theo là **Dacsan**; kiểm tra Git để xác nhận commit/push bộ tài liệu. Người dùng đã xác nhận đổi Branch Render sang Dacsan. Không cài lịch backup (người dùng nói chưa cần), không reset/migration/restore production hay benchmark web thật khi chưa được giao.
+Đang thực hiện thay 47 ảnh chụp thực phẩm theo yêu cầu, tuyệt đối không dùng ảnh tạo; kiểm tra audit apply để xác nhận DB đã cập nhật hay mới prepare/deploy nguồn ảnh. Nhánh **Dacsan**, remote Vỹ đã xóa; người dùng xác nhận Branch Render đã đổi. Bộ báo cáo không bìa đã push ở `c01e1c8`. Không cài lịch backup, reset/migration/restore production hay benchmark web thật khi chưa được giao.
