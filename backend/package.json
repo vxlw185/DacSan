@@ -11,6 +11,9 @@
     "eval": "node eval.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "backup": "node backup-db.js",
+    "backup:supabase": "node supabase-backup.js backup",
+    "backup:verify": "node supabase-backup.js verify",
+    "backup:export-images": "node supabase-backup.js export-images",
     "migrate:supabase": "node migrate-supabase.js",
     "perf": "node performance/run.js"
   },

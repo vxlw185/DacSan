@@ -8,6 +8,13 @@ node_modules/
 *.db-wal
 *.db-shm
 *.bak
+*.dump
+backups/
+**/backups/
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
 
 # File cấu hình IDE / OS
 .vs/
