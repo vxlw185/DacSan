@@ -1,0 +1,15 @@
+flowchart LR
+    guest --> shop
+    customer --> shop
+    customer --> account
+    staff --> admin
+    manager --> admin
+    manager --> manage
+    guest["Khách vãng lai<br/>Chưa đăng nhập"]
+    customer["Khách tài khoản<br/>Có phiên hợp lệ"]
+    staff["Nhân viên<br/>Quyền nghiệp vụ"]
+    manager["Quản lý<br/>Quyền quản lý bổ sung"]
+    shop["Tra cứu và mua hàng<br/>Danh mục, tìm/lọc, chi tiết, giỏ, gửi đơn, chat công khai"]
+    account["Chức năng theo tài khoản<br/>Đăng nhập, đơn của tôi, hội thoại của tôi"]
+    admin["Vận hành cửa hàng<br/>Sản phẩm/ảnh, đơn, khách, nhập kho, kiểm kê"]
+    manage["Quản lý hệ thống<br/>Nhân sự, reset mật khẩu, xóa món hợp lệ, reindex"]

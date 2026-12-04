@@ -1,0 +1,22 @@
+flowchart LR
+    kh -->|"1:n"| dh
+    nv -->|"xử lý"| dh
+    dh -->|"1:n"| ct
+    dh -->|"1:n"| ls
+    nv -->|"xử lý"| ls
+    nv -->|"1:n"| kk
+    nv -->|"1:n"| pk
+    kk -->|"1:n"| ctkk
+    ct -.->|"mã món"| mon
+    pk -.->|"mã món"| mon
+    pk -.->|"mã đơn"| dh
+    ctkk -.->|"mã món"| mon
+    kh["KhachHang<br/>PK MaKH"]
+    nv["NhanVien<br/>PK MaNV"]
+    dh["DonHang<br/>PK MaDon<br/>FK MaKH, MaNVXuLy"]
+    ls["LichSuDonHang<br/>PK MaLS<br/>FK MaDon, MaNV"]
+    kk["KiemKe<br/>PK MaKiemKe; FK MaNV"]
+    ct["ChiTietDonHang<br/>PK MaCT; FK MaDon<br/>MaMon: liên hệ logic"]
+    mon["MonAn<br/>PK MaMon"]
+    pk["PhieuKho<br/>PK MaPhieu; FK MaNV<br/>MaMon, MaDon: liên hệ logic"]
+    ctkk["ChiTietKiemKe<br/>PK MaCT; FK MaKiemKe<br/>MaMon: liên hệ logic"]

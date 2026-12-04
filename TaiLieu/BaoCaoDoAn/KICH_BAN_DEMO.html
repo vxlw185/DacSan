@@ -1,0 +1,129 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Website bán đặc sản Thanh Hóa</title><style>@page{size:A4;margin:20mm 18mm 20mm 25mm}body{font:12pt/1.4 "Times New Roman",serif;color:#151515}h1{font-size:17pt;break-before:page;margin:0 0 16pt}h1:first-child{break-before:auto}h2{font-size:14pt;margin:16pt 0 8pt}h1,h2,h3{break-after:avoid}p{text-align:justify;orphans:3;widows:3;margin:0 0 8pt}a{color:#0f6e56;overflow-wrap:anywhere}figure{margin:10pt 0;break-inside:avoid}figcaption{text-align:center;font-style:italic;font-size:10pt}img{display:block;max-width:100%;max-height:185mm;margin:10pt auto;object-fit:contain}img[src*=man-hinh-nho]{width:62mm}img[src*=qr-demo]{width:35mm}table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:10pt 0;table-layout:auto}td,th{border:1px solid #777;padding:5pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4ef}thead{display:table-header-group}tr{break-inside:avoid}code{font:9pt Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f5f5f5;padding:8pt}li{margin:4pt 0}</style><main><h1>Kịch bản demo website đặc sản Thanh Hóa</h1>
+<p>Demo chính: https://dacsan.onrender.com. Thời lượng gợi ý: 10–12 phút. Không đưa mật khẩu, token hoặc màn hình Environment vào trình chiếu. Dùng người nhận và đơn được đánh dấu rõ là dữ liệu demo, không dùng thông tin khách thật để minh họa.</p>
+<h2>Chuẩn bị trước buổi trình bày</h2>
+<ul>
+<li>Xác nhận Render đã chọn Branch <code>Dacsan</code>, deploy phiên bản cần trình bày và health trả đúng PostgreSQL/Supabase.</li>
+<li>Mở website trước buổi báo cáo, thử danh mục/ảnh để phát hiện dịch vụ đang khởi động hoặc lỗi mạng.</li>
+<li>Chuẩn bị tài khoản khách và tài khoản quản lý/nhân viên riêng; trao thông tin truy cập bằng kênh riêng nếu hội đồng cần thao tác.</li>
+<li>Kiểm tra một sản phẩm demo có tồn phù hợp, ghi tồn ban đầu. Không xóa đơn/lịch sử thực sau demo; xử lý đơn demo đúng trạng thái.</li>
+<li>Chuẩn bị câu hỏi chatbot, kiểm tra model thực tế nếu dự định trình bày AI. Không dùng fast-path làm bằng chứng model đã chạy.</li>
+<li>Có sẵn PDF, ảnh chụp minh chứng và báo cáo kiểm thử để tiếp tục giải thích nếu mạng/cloud gặp lỗi.</li>
+</ul>
+<h2>Trình tự trình bày</h2>
+<table>
+<thead>
+<tr>
+<th>Thời gian</th>
+<th>Thao tác</th>
+<th>Điều cần giải thích và quan sát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–1:00</td>
+<td>Giới thiệu bài toán, mở URL/QR</td>
+<td>Website bán hàng và quản trị; Render chạy app, Supabase lưu DB/ảnh.</td>
+</tr>
+<tr>
+<td>1:00–2:00</td>
+<td>Tìm món, lọc nhóm, mở chi tiết</td>
+<td>Thông tin giá/đơn vị/tồn; ảnh nằm trong khung riêng.</td>
+</tr>
+<tr>
+<td>2:00–3:00</td>
+<td>Thêm giỏ, tăng/giảm số lượng</td>
+<td>Giỏ nằm ở trình duyệt, không giữ chỗ kho.</td>
+</tr>
+<tr>
+<td>3:00–4:00</td>
+<td>Đăng nhập tài khoản khách demo, xác nhận đơn demo</td>
+<td>Máy chủ tính lại giá và kiểm tồn; ghi mã đơn, tổng tiền và tồn sau đặt.</td>
+</tr>
+<tr>
+<td>4:00–5:00</td>
+<td>Mở đơn của tôi</td>
+<td>Chỉ đơn gắn đúng tài khoản, đặt khi đã đăng nhập mới hiển thị.</td>
+</tr>
+<tr>
+<td>5:00–7:00</td>
+<td>Mở quản trị, xem chi tiết/lịch sử đơn</td>
+<td>API phân quyền và trạng thái; có thể hủy đơn demo để cho thấy hoàn kho. Không vừa hủy vừa hoàn tất cùng một đơn.</td>
+</tr>
+<tr>
+<td>7:00–8:00</td>
+<td>Xem tồn và phiếu kho; kiểm tra lại tồn ban đầu</td>
+<td>Trừ/hoàn kho có log; hủy lại không được hoàn lần hai.</td>
+</tr>
+<tr>
+<td>8:00–9:30</td>
+<td>Hỏi giá một món, rồi hỏi tư vấn</td>
+<td>Phân biệt fast-path với model; giới hạn AI và phản hồi khi bận.</td>
+</tr>
+<tr>
+<td>9:30–10:30</td>
+<td>Mở sơ đồ và bảng kiểm thử</td>
+<td>Transaction, schema, test local 47 đạt/1 bỏ qua, restore local 20 đạt.</td>
+</tr>
+<tr>
+<td>10:30–12:00</td>
+<td>Kết luận và giới hạn</td>
+<td>Chưa có thanh toán tích hợp, tải cloud chưa đo, backup tự động chưa cài; trình bày đúng việc đã làm.</td>
+</tr>
+</tbody>
+</table>
+<h2>Ví dụ câu hỏi chatbot</h2>
+<ol>
+<li>“Giá [tên món đang hiển thị] bao nhiêu?” — kiểm tra khớp API hiện tại.</li>
+<li>“Món đó còn hàng không?” — minh họa câu nối tiếp, nếu ngữ cảnh được định tuyến đúng.</li>
+<li>“So sánh hai món [A] và [B] để làm quà biếu?” — dùng để thử nhánh tư vấn; xác nhận route/model khi cần chứng minh.</li>
+<li>“Đơn hàng của tôi đang ở trạng thái nào?” — chỉ trình bày với tài khoản demo, không chiếu dữ liệu người khác.</li>
+</ol>
+<p>Nếu model chưa khả dụng, nói rõ đang có lỗi dịch vụ hoặc nhánh dự phòng; không ghi câu trả lời được soạn trước là kết quả AI trực tiếp. Không đưa lời tư vấn sức khỏe/an toàn thực phẩm thành khẳng định chuyên môn.</p>
+<h2>Xử lý sự cố trong demo</h2>
+<table>
+<thead>
+<tr>
+<th>Sự cố</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trang đang khởi động/chậm</td>
+<td>Chờ kiểm tra health, tải lại một lần; trình bày sơ đồ trong lúc chờ, không cam kết thời gian cố định.</td>
+</tr>
+<tr>
+<td>Không có mạng</td>
+<td>Dùng PDF và ảnh chụp được ghi nguồn; nói rõ đây là minh chứng đã ghi, không phải web đang phản hồi.</td>
+</tr>
+<tr>
+<td>Không đăng nhập được</td>
+<td>Kiểm tra tài khoản demo qua kênh riêng; không reset tài khoản người dùng thật để cứu demo.</td>
+</tr>
+<tr>
+<td>Hết tồn món demo</td>
+<td>Chọn món demo khác hoặc giải thích chặn vượt tồn; không sửa kho thật tùy tiện.</td>
+</tr>
+<tr>
+<td>AI trả 429/503</td>
+<td>Chỉ ra thông báo bận, giới hạn tác vụ; dùng ca fast-path riêng và tránh gửi dồn thêm.</td>
+</tr>
+<tr>
+<td>Giảng viên hỏi sức tải cloud</td>
+<td>Chỉ trình bày benchmark local có môi trường và giới hạn, không suy ra 50 khách production đều dùng AI đồng thời.</td>
+</tr>
+</tbody>
+</table>
+<h2>Câu hỏi bảo vệ dự kiến</h2>
+<ul>
+<li>Vì sao tách PostgreSQL/ảnh ra khỏi Render? — để dữ liệu không phụ thuộc filesystem tạm của instance; backup vẫn cần riêng.</li>
+<li>Vì sao không tin giá từ client? — client có thể sửa request; server đọc giá/tồn từ DB trong transaction.</li>
+<li>Vì sao có khóa hàng? — tránh hai giao dịch cùng đọc một tồn cũ và bán vượt số lượng.</li>
+<li>Vì sao không dùng AI để tính tiền? — tiền/tồn/trạng thái cần kết quả xác định và kiểm toán được.</li>
+<li>Fast-path có phải mô hình AI không? — là mã định tuyến và tra cứu xác định; khác với gọi LLM.</li>
+<li>Có đảm bảo mọi câu chatbot đều đúng không? — không; dữ liệu, truy xuất và model đều có giới hạn, có cơ chế giám sát và dự phòng.</li>
+<li>Backup đã phục hồi chưa? — đã phục hồi archive thật vào PostgreSQL local, 20 kiểm tra đạt; chưa restore vào project Supabase cloud mới.</li>
+<li>Dữ liệu local có giống production không? — không mặc định; SQLite trong repo không đại diện các đơn mới của Supabase.</li>
+</ul>
+<h2>Sau demo</h2>
+<p>Ghi kết quả của đơn/tài khoản demo, giữ lại lịch sử để đối chiếu; kiểm tra tồn đúng sau hủy. Không tự xóa dữ liệu ứng dụng. Thu hồi tài khoản demo nếu đã cấp truy cập tạm thời và có quy trình được thống nhất.</p></main></html>

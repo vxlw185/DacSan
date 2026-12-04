@@ -1,0 +1,12 @@
+flowchart LR
+    kh -->|"1:n"| ctc
+    ctc -->|"1:n"| tn
+    session -.->|"MaTK"| kh
+    session -.->|"MaTK"| nv
+    kh["KhachHang<br/>PK MaKH"]
+    ctc["CuocTroChuyen<br/>PK MaCTC<br/>FK MaKH"]
+    tn["TinNhanChat<br/>PK MaTN<br/>FK MaCTC"]
+    nv["NhanVien<br/>PK MaNV"]
+    session["PhienDangNhap<br/>PK MaToken (hash)<br/>MaTK + LoaiTK<br/>Không có FK đa hình"]
+    config["CauHinh<br/>PK Khoa; GiaTri"]
+    metrics["ChatMetrics<br/>PK MaLog; số đo chat"]

@@ -1,0 +1,29 @@
+{
+  "checkedFor": "Vietnamese text, 7 chapters, no cover, 14 tables, images, page numbering and no blank pages",
+  "results": {
+    "BAO_CAO_DO_AN": {
+      "pages": 28,
+      "wordParagraphs": 217,
+      "wordTables": 12,
+      "wordImages": 13,
+      "startsWithSummaryWithoutCover": true,
+      "blankPages": []
+    },
+    "PHU_LUC_CSDL": {
+      "pages": 7,
+      "wordParagraphs": 36,
+      "wordTables": 14,
+      "wordImages": 0,
+      "startsWithSummaryWithoutCover": true,
+      "blankPages": []
+    },
+    "KICH_BAN_DEMO": {
+      "pages": 3,
+      "wordParagraphs": 30,
+      "wordTables": 2,
+      "wordImages": 0,
+      "startsWithSummaryWithoutCover": true,
+      "blankPages": []
+    }
+  }
+}

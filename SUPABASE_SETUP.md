@@ -34,13 +34,13 @@ Giữ cấu hình Groq/AI đã có. `LLM_MODEL` được ưu tiên khi `LLM_PROV
 Trong Settings:
 
 ```text
-Branch: Vỹ
+Branch: Dacsan
 Root Directory: để trống
 Build Command: npm --prefix backend ci
 Start Command: node backend/server.js
 ```
 
-Sau khi lưu Environment, triển khai commit mới nhất trên nhánh `Vỹ`.
+Sau khi lưu Environment, triển khai commit mới nhất trên nhánh `Dacsan`. Nhánh cũ đã được xóa theo yêu cầu; kiểm tra Settings → Build & Deploy → Branch của Render để bảo đảm dùng tên mới.
 
 ## 3. Dữ liệu khởi tạo
 

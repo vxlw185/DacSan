@@ -1,0 +1,10 @@
+flowchart LR
+    client -->|"HTTPS"| web
+    web -->|"SQL / transaction"| db
+    web -->|"Upload"| store
+    web -->|"Ngữ cảnh / kết quả"| ai
+    client["Trình duyệt<br/>HTML / CSS / JavaScript<br/>Khách / nhân viên / quản lý<br/>HTTPS cùng origin"]
+    web["Render Web Service<br/>Node.js / Express 5<br/>Nghiệp vụ và phân quyền<br/>Frontend + API"]
+    db["Supabase PostgreSQL<br/>Schema dacsan<br/>Session pooler / TLS<br/>14 bảng + 2 view"]
+    store["Supabase Storage<br/>Bucket product-images<br/>Backend ghi bằng key riêng<br/>Trình duyệt đọc ảnh public"]
+    ai["Tầng mô hình ngôn ngữ<br/>API tương thích OpenAI<br/>hoặc Ollama cấu hình<br/>Model tùy Environment"]

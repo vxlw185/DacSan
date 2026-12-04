@@ -1,0 +1,13 @@
+flowchart LR
+    req -->|"Hợp lệ"| tx
+    tx --> price
+    price -->|"Đủ tồn"| save
+    save -->|"Thành công"| ok
+    price -->|"Lỗi"| fail
+    save -->|"Lỗi"| fail
+    req["Nhận yêu cầu<br/>Người nhận + món/số lượng<br/>Kiểm tra và gộp dòng trùng"]
+    tx["Bắt đầu transaction<br/>Cùng connection PostgreSQL<br/>Khóa hàng tồn FOR UPDATE"]
+    price["Kiểm tồn và tính tiền<br/>Giá lấy từ DB<br/>Không tin giá client"]
+    save["Ghi thay đổi<br/>Đơn + chi tiết + lịch sử<br/>Trừ tồn + phiếu kho<br/>Nếu mọi bước hợp lệ"]
+    ok["COMMIT<br/>Trả mã đơn và tổng tiền"]
+    fail["ROLLBACK<br/>Không giữ thay đổi dở dang<br/>Trả lỗi khi không hợp lệ"]

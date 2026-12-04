@@ -1,0 +1,13 @@
+flowchart LR
+    q --> fast
+    fast -->|"Xử lý được"| reply
+    fast -->|"Cần tư vấn"| rag
+    rag --> limit
+    limit -->|"Được cấp lượt"| llm
+    llm --> reply
+    q["Câu hỏi + ngữ cảnh<br/>Chuẩn bị quyền và hội thoại<br/>Đọc sản phẩm đang hiển thị"]
+    fast["Fast-path<br/>Quy tắc / dữ liệu xác định<br/>Giá, tồn, thông tin trực tiếp"]
+    reply["Phản hồi<br/>JSON hoặc streaming<br/>Lưu hội thoại theo quyền"]
+    rag["Truy xuất ngữ cảnh<br/>Chuẩn hóa / mở rộng từ<br/>BM25; vector khi khả dụng<br/>RRF + rerank nghiệp vụ"]
+    limit["Giới hạn + cache<br/>Giới hạn tác vụ / hàng đợi<br/>Không cache chung cá nhân"]
+    llm["Mô hình / dự phòng<br/>Nhà cung cấp cấu hình<br/>Theo dõi lỗi và số đo<br/>Không bảo đảm luôn đúng"]

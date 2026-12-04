@@ -5,9 +5,9 @@ Cập nhật: **2026-12-04, Asia/Bangkok**. Đây là tóm tắt những quyết
 ## Repo và cách làm việc
 
 - Workspace: `C:\Users\admin\Project\DoAn1\Dacsan`.
-- Repo cá nhân: `https://github.com/vxlw185/DacSan.git`, remote `origin`, nhánh **`Vỹ`**.
+- Repo cá nhân: `https://github.com/vxlw185/DacSan.git`, remote `origin`, nhánh **`Dacsan`** (đúng chữ hoa/thường). Nhánh local/remote `Vỹ` đã đổi/xóa theo yêu cầu ngày 04/12.
 - Repo trước đây của bạn người dùng: `https://github.com/Trungdang123/Dacsan.git`. Đã chuyển remote sang repo cá nhân để các chỉnh sửa không ảnh hưởng bạn của người dùng.
-- Ban đầu đưa code vào nhánh `Dang-new`, sau đó đổi thành `Vỹ` theo yêu cầu. Nhánh `main` cá nhân giữ phiên bản khác, không bị ghi đè.
+- Ban đầu đưa code vào `Dang-new`, sau đó `Vỹ`, nay là `Dacsan` theo yêu cầu. Đã push `Dacsan` từ đầy đủ lịch sử `0e61fb2`, rồi xóa remote `Vỹ` theo yêu cầu riêng; remote `main` vẫn `3dc10b5`, không bị sửa.
 - Người dùng muốn Codex trực tiếp thực hiện phần việc đã giao, kiểm tra và báo kết quả, thay vì chỉ đưa kế hoạch. Những lần sửa trước đã commit/push vào `Vỹ`; luôn kiểm tra yêu cầu hiện tại trước các thao tác có tác động bên ngoài.
 
 ## Dự án và triển khai hiện tại
@@ -25,13 +25,14 @@ Cập nhật: **2026-12-04, Asia/Bangkok**. Đây là tóm tắt những quyết
 ## Thiết lập Render đã dùng
 
 ```text
-Branch: Vỹ
+Branch: Dacsan
 Root Directory: để trống
 Build Command: npm --prefix backend ci
 Start Command: node backend/server.js
 ```
 
 - Node trên Render từng được xác nhận là `24.22.1`; local dùng `24.22.0`. Nên dùng Node 24.x; dependency better-sqlite3 hiện cần Node >=22.
+- **Sau đổi nhánh:** người dùng đã xác nhận “Đổi sang Dacsan rồi” trên Render. Chưa có kết nối Dashboard/API để tự đọc cấu hình; ghi nhận đây là xác nhận của người vận hành. Web trả health/products HTTP 200 sau thao tác Git. Không thay Environment hoặc dữ liệu production.
 - Biến production: `DB_PROVIDER=postgres`, `DATABASE_URL` là URI **Session pooler** từ Supabase Connect, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET=product-images`.
 - Tài khoản quản lý mới lấy `ADMIN_USER` và `ADMIN_PASSWORD` khi DB chưa có nhân viên. Đổi các biến này sau đó không reset tài khoản đã tồn tại. Nếu không đặt, username mặc định `quanly`, mật khẩu ngẫu nhiên in một lần trong Logs.
 - Không biết và không lưu bất kỳ mật khẩu hoặc secret thật nào. Không yêu cầu người dùng gửi secret vào chat.
@@ -131,6 +132,17 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 - Kiểm thử toàn bộ **47 đạt, 1 bỏ qua**, không lỗi. Verify native và export ảnh local với bản backup production đã có đều đạt sau hoàn thiện; backup gốc không đổi. Không chạy backup production mới hoặc thay DB/Storage trong lượt hoàn thiện này. Diễn tập restore native trước đó: 20 kiểm tra đạt.
 - Chưa có backup định kỳ, nơi lưu thứ hai hoặc quy trình mã hóa tự động; không coi việc push mã nguồn là đã thiết lập các phần đó.
 
+## Báo cáo đồ án dùng web làm demo chính ngày 04/12
+
+- Người dùng yêu cầu đổi nhánh thành `Dacsan`, xóa `Vỹ`, rồi làm bộ báo cáo theo các bước đã đề xuất. Không có mẫu trường; theo chỉnh sửa cuối, **bỏ hẳn trang bìa**, không để trang thông tin trường/khoa trống. Nội dung bắt đầu từ Tóm tắt, người dùng tự ghép bìa sau.
+- Bộ tài liệu: `TaiLieu/BaoCaoDoAn/` gồm báo cáo chính 7 chương Word/PDF/Markdown/HTML, phụ lục 14 bảng, kịch bản demo 10–12 phút, minh chứng kiểm thử, 7 sơ đồ PNG/Mermaid, QR và 5 ảnh giao diện web. Không thêm chức năng app hoặc đổi dữ liệu để làm báo cáo.
+- Website thật được kiểm tra chỉ đọc: health HTTP 200 PostgreSQL/Supabase; danh mục 50 sản phẩm. Ảnh chụp bằng profile Edge mới, màn nhỏ 390×844, không đăng nhập hay gửi đơn. Ảnh sản phẩm thử chứa thông tin cá nhân ngoài đề tài nên được thay ô có nhãn trong DOM lúc chụp, không sửa cloud; metadata công bố việc che ảnh. Không đưa ảnh gốc/dump/token vào báo cáo hoặc Git.
+- Báo cáo phân biệt test local 47 đạt/1 bỏ qua, restore native local 20 đạt, benchmark PGlite/AI giả lập và xác nhận thủ công của người dùng. Không khẳng định model Groq/embedding trên Render đã được xác minh. Các tài liệu chatbot cũ được ghi là tài liệu giai đoạn trước, không dùng để suy diễn kết quả production mới.
+- Công cụ: `tools/build-report.py` sinh sơ đồ/phụ lục/Word/HTML; `capture-report.cjs` chụp UI công khai; `print-report.cjs` xuất PDF qua HTML/Edge; `check-report.py` kiểm PDF/Word, tiếng Việt, trang trắng và số chương. Mục lục bản Word đã được Word cập nhật/lưu; xuất PDF bằng COM Office bị chờ nên đã dừng đúng 2 tiến trình Word do công cụ tự mở và dùng phương án Edge. PDF và Word có thể khác số trang. Khi chỉnh/tạo lại Word, cập nhật field Ctrl+A/F9 rồi lưu/xuất theo nhu cầu.
+- Python 3.12 hiện có ở `%LOCALAPPDATA%/Programs/Python/Python312/python.exe`. Thư viện báo cáo được cài riêng trong `backups/tools/report-python`, không thay dependency backend/Git. Kiểm tra/xem dàn trang tạm nằm ở `backups/tools/report-review` (ignored). Font Arial/Times New Roman của Windows.
+- Đã cập nhật AGENTS/README/hướng dẫn triển khai theo nhánh Dacsan và kiến trúc hiện tại; giữ main và repo của bạn người dùng nguyên vẹn. Bản README cũ UTF-16LE đã chuyển UTF-8 để chỉnh và đọc đúng bằng công cụ Git.
+- QA bản phát hành: PDF chính 28 trang, phụ lục CSDL 7 trang, kịch bản demo 3 trang; Word chính có mục lục native đã cập nhật. Kiểm tra đủ 7 chương, 14 bảng phụ lục, 13 hình trong Word chính, tiếng Việt và không có trang trắng; kết quả `TaiLieu/BaoCaoDoAn/KIEM_TRA_TAI_LIEU.json`. PDF xuất từ HTML, dàn trang khác Word; không khẳng định số trang hai bản trùng nhau. Đã xem contact sheet/PDF và ảnh đã che trước khi đưa vào Git.
+
 ## Mốc commit trước bản ghi này
 
 | Commit | Công việc |
@@ -140,7 +152,9 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 | `93c0b66` | PostgreSQL + Supabase Storage, công cụ migration |
 | `af3dbd3` | Sửa CA/TLS PostgreSQL Supabase |
 | `d350dd3` | Tối ưu auth/AI/cache và benchmark |
+| `3f00613` | Sửa ảnh tràn khung, người dùng xác nhận web ổn |
+| `0e61fb2` | Công cụ backup, test và hướng dẫn đã push trước đổi nhánh |
 
 ## Trạng thái tiếp tục
 
-Việc gần nhất là hoàn thiện bộ công cụ backup để phát hành lên nhánh `Vỹ` theo yêu cầu, **47 kiểm tra đạt, 1 bỏ qua**; trạng thái commit/push cụ thể xem Git. Backup production đã có và diễn tập local trước đó đạt 20 kiểm tra. Chưa tạo lịch backup hoặc nơi lưu ngoài máy. Khi bắt đầu phiên mới, đọc file này, kiểm tra trạng thái Git/remote và tiếp nhận yêu cầu mới; không tự chạy lại migration/reset DB, restore vào production hoặc benchmark web thật.
+Việc gần nhất là đổi/xóa nhánh theo yêu cầu và soạn bộ báo cáo đồ án trong `TaiLieu/BaoCaoDoAn`, demo web chính, không có bìa. Nhánh làm việc duy nhất cho thay đổi tiếp theo là **Dacsan**; kiểm tra Git để xác nhận commit/push bộ tài liệu. Người dùng đã xác nhận đổi Branch Render sang Dacsan. Không cài lịch backup (người dùng nói chưa cần), không reset/migration/restore production hay benchmark web thật khi chưa được giao.

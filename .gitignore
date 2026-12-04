@@ -20,3 +20,7 @@ backups/
 .vs/
 .DS_Store
 Thumbs.db
+
+# File tạm của Word/Python khi tạo tài liệu
+~$*
+__pycache__/

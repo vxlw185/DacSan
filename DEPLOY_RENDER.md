@@ -5,12 +5,14 @@
 Triển khai một **Web Service** để Express phục vụ cả frontend và API trên cùng địa chỉ HTTPS.
 
 - Repository: `https://github.com/vxlw185/DacSan`
-- Branch: `Vỹ`
+- Branch: `Dacsan`
 - Root Directory: để trống (gốc repo)
 - Build Command: `npm --prefix backend ci`
 - Start Command: `node backend/server.js`
 
 Render cung cấp biến `PORT`; server đã sử dụng biến này. Không dùng Static Site để chạy backend Node.js.
+
+Nhánh cũ đã được đổi sang `Dacsan` và xóa trên remote theo yêu cầu. Vào Settings → Build & Deploy → Branch để chọn `Dacsan` trước lần deploy tiếp theo; đổi tên nhánh trong Git không tự xác nhận cấu hình Render đã được cập nhật. Không đổi URL website hoặc biến kết nối DB khi chỉ đổi nhánh.
 
 Frontend sử dụng `window.location.origin` cho API. Mở URL Web Service trên cả máy tính và điện thoại; không mở trực tiếp file HTML hoặc dùng Live Server ở cổng khác. Khi chạy local, dùng `npm start` trong thư mục `backend` rồi mở `http://localhost:3000`.
 
@@ -54,7 +56,7 @@ IMAGES_DIR=/var/data/images
 
 Khôi phục file DB đã sao lưu và ảnh vào đúng vị trí trước khi chạy app với cấu hình mới. Backend tạo thư mục cha còn thiếu nhưng **không tự chép dữ liệu cũ**: nếu đường dẫn DB mới chưa có file, nó sẽ tạo DB mới, không tự mang sản phẩm/đơn hàng từ DB cũ sang. Ảnh đi kèm repo vẫn được phục vụ dự phòng từ `backend/images`.
 
-Thư mục tồn tại không chứng minh có persistent disk: phải kiểm tra mục **Disks** trên Render và Mount Path thực tế. Gói Free không hỗ trợ persistent disk; với gói đó cần chuyển sang DB bên ngoài và kho ảnh bên ngoài để giữ dữ liệu lâu dài (code SQLite hiện tại chưa hỗ trợ PostgreSQL chỉ bằng cách thêm URL). Tham khảo [Persistent Disks](https://render.com/docs/disks) và [Free instances](https://render.com/docs/free).
+Thư mục tồn tại không chứng minh có persistent disk: phải kiểm tra mục **Disks** trên Render và Mount Path thực tế. Với gói không có disk, dùng DB/kho ảnh bên ngoài theo [hướng dẫn Supabase](SUPABASE_SETUP.md); backend hiện có adapter PostgreSQL và Supabase Storage, được chọn bằng cấu hình provider tương ứng. Tham khảo [Persistent Disks](https://render.com/docs/disks) và [Free instances](https://render.com/docs/free).
 
 Sau khi chuyển, tạo một đơn thử rồi restart/redeploy, kiểm tra đơn, tồn kho và ảnh vẫn còn. Kiểm thử local chỉ chứng minh app giữ dữ liệu khi cùng thư mục được giữ lại; không chứng minh disk đã gắn trên Render.
 

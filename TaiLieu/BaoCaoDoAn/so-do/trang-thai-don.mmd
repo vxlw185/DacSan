@@ -1,0 +1,12 @@
+flowchart LR
+    new --> prep
+    prep --> ship
+    ship --> done
+    new -->|"Hủy hợp lệ"| cancel
+    prep -->|"Hủy hợp lệ"| cancel
+    ship -->|"Hủy hợp lệ"| cancel
+    new["moi<br/>Đơn vừa tạo"]
+    prep["dang_chuan_bi<br/>Đang chuẩn bị"]
+    ship["dang_giao<br/>Đang giao"]
+    done["hoan_tat<br/>Trạng thái kết thúc"]
+    cancel["da_huy<br/>Hoàn kho đúng một lần<br/>Trạng thái kết thúc"]
