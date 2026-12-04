@@ -150,6 +150,9 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 - Đã kiểm tra trực quan và mã hóa WebP (giữ nội dung, hướng EXIF), tổng khoảng 8 MB. File ảnh/download/preview và audit nằm trong `backups/product-images/` ignored; nguồn lựa chọn và công cụ nằm trong `tools/`, có hướng dẫn `README-catalog-images.md`.
 - Công khai attribution tại `frontend/image-credits.html` và `product-image-sources.json`, footer liên kết nguồn. Ảnh Commons ghi tác giả/giấy phép theo metadata; nguồn web khác ghi chưa xác minh giấy phép, không tự gắn CC. Ảnh chỉ minh họa loại món, không bảo đảm bao bì/địa phương trong ảnh giống sản phẩm.
 - Quy trình công cụ: prepare kiểm SHA/đủ 47 và tạo metadata; deploy attribution trước; apply kiểm đúng project, upload object tên theo hash và đọc public kiểm SHA; khóa/đối chiếu ảnh hiện có, chỉ sửa HinhAnh/NgayCapNhat trong transaction, kiểm các trường còn lại không đổi. Kết quả cập nhật thật xem `backups/product-images/apply-*/result.json` và ghi chú tiếp tục; không coi source Git là đã thay DB.
+- **Đã áp dụng production thành công**: 47 object mới upload/đọc public đúng SHA-256, 47 dòng sản phẩm cập nhật HinhAnh/NgayCapNhat và API thật trả đúng cả 47 URL mới. Audit: `backups/product-images/apply-2026-12-04T05-40-15-773Z/result.json`. Không sửa trường khác của sản phẩm trong giao dịch, không sửa khách/đơn/kho, không xóa dữ liệu hoặc object cũ. 3 ID 7,43,45 giữ nguyên ảnh.
+- **Kiểm tra trình duyệt web thật đạt**: desktop 1440 và mobile 390 tải đủ 47 ảnh, 0 ảnh tràn, 0 phần nội dung/nút bị che; trang nguồn render đủ 47 mục. Kết quả và screenshot riêng: `backups/product-images/browser-verification.json`, `desktop-after.png`, `mobile-after.png`. Không đăng nhập/gửi đơn trong kiểm tra.
+- Commit `470b04d` đã push/deploy trang nguồn và công cụ trước khi ghi DB. Không sử dụng ảnh AI đã thử tạo; ảnh chính thức lấy từ Commons và trang công khai, có ghi trạng thái nguồn/giấy phép thực. Bộ ảnh WebP tổng 8.08 MB. Bản backup cũ và ảnh minh chứng báo cáo là snapshot trước lần thay ảnh này, không tự cập nhật thành backup mới.
 
 ## Mốc commit trước bản ghi này
 
@@ -165,4 +168,4 @@ npm run migrate:supabase -- <snapshot.db> <thu-muc-anh>
 
 ## Trạng thái tiếp tục
 
-Đang thực hiện thay 47 ảnh chụp thực phẩm theo yêu cầu, tuyệt đối không dùng ảnh tạo; kiểm tra audit apply để xác nhận DB đã cập nhật hay mới prepare/deploy nguồn ảnh. Nhánh **Dacsan**, remote Vỹ đã xóa; người dùng xác nhận Branch Render đã đổi. Bộ báo cáo không bìa đã push ở `c01e1c8`. Không cài lịch backup, reset/migration/restore production hay benchmark web thật khi chưa được giao.
+Việc gần nhất: **đã thay 47 ảnh chụp thực phẩm trên production**, không dùng ảnh tạo; kiểm tra API và trình duyệt desktop/mobile đều đạt. Nguồn ảnh công khai có liên kết ở footer; xem audit riêng trong backups/product-images nếu cần đối chiếu. Nhánh **Dacsan**, remote Vỹ đã xóa; Branch Render đã đổi theo người dùng và đợt triển khai nguồn ảnh thực tế đã lên web. Bộ báo cáo không bìa ở `c01e1c8` dùng ảnh chụp trước lần thay ảnh. Không cài lịch backup, reset/migration/restore production hoặc benchmark web thật khi chưa được giao.

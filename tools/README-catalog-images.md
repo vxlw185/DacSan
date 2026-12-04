@@ -26,3 +26,7 @@ Lệnh apply đọc secret riêng trong `backend/.env`, kiểm đúng project đ
 DB chỉ sửa `HinhAnh` và `NgayCapNhat` của các mã đã duyệt. Các dòng được khóa và đối chiếu ảnh cũ để tránh ghi đè nếu người dùng vừa đổi ảnh trong lúc upload. Các trường khác của món được kiểm tra không đổi trước commit. Không sửa bảng khách/đơn/kho và không xóa ảnh cũ hoặc dữ liệu ứng dụng. Nhắc lại: prepare không ghi cloud; apply có ghi cloud và chỉ chạy khi được giao cập nhật ảnh.
 
 Kết quả riêng lưu tại `backups/product-images/apply-*/result.json`. Nếu upload lỗi trước giao dịch, DB chưa thay đổi; một số object mới có thể đã tồn tại, retry dùng cùng tên theo hash và kiểm bytes. Không tự động xóa dữ liệu hoặc khôi phục ảnh cũ. Sau commit phải kiểm tra cả API công khai lẫn trình duyệt để bảo đảm ảnh đọc được và không tràn khung.
+
+`node tools/check-live-catalog-images.cjs` mở profile Edge mới, kiểm tra toàn bộ 47 ảnh ở viewport 1440 và 390, khung ảnh/nội dung/nút mua và 47 mục nguồn; không đăng nhập/gửi đơn. Ảnh chụp và kết quả chỉ ghi trong `backups/product-images/`.
+
+Lượt áp dụng ngày 04/12/2026 đã đạt: 47 ảnh upload/hash public/API, các trường khác giữ nguyên trong giao dịch; trình duyệt desktop/mobile tải đủ 47 ảnh và không tràn/che nội dung. Đây là cập nhật ảnh production thật; không phải dữ liệu giả lập hoặc ảnh tạo.
